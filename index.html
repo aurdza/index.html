@@ -105,15 +105,7 @@ svg{display:block}
 .login-logo.has-logo{background:#fff;border:1.5px solid var(--border);padding:8px;box-shadow:0 8px 20px rgba(15,23,42,.08)}
 .login-logo.has-logo img{width:100%;height:100%;object-fit:contain;border-radius:14px}
 .login-box h1{font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--slate-900)}
-.login-box .sub{color:var(--muted);font-size:12.5px;margin-top:4px;margin-bottom:18px;font-weight:500}
-.login-license-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;
-  margin-bottom:14px;cursor:pointer;transition:.15s;
-}
-.login-license-pill.trial{background:var(--warn-light);color:#B45309;border:1px solid #FCD34D}
-.login-license-pill.pro{background:var(--primary-light);color:var(--primary-dark);border:1px solid #A7F3D0}
-.login-license-pill.expired{background:var(--danger-light);color:var(--danger);border:1px solid #FECDD3}
+.login-box .sub{color:var(--muted);font-size:12.5px;margin-top:4px;margin-bottom:20px;font-weight:500}
 .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:290px;overflow-y:auto;padding:2px}
 .role-btn{
   border:1.5px solid var(--border);border-radius:16px;padding:16px 10px;
@@ -219,21 +211,43 @@ svg{display:block}
 .nav-item.active svg{opacity:1}
 .nav-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .nav-pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(225,29,72,.2);color:#FDA4AF}
-.nav-pill.pro-tag{background:rgba(245,158,11,.2);color:#FCD34D;letter-spacing:.3px}
 .nav-item.active .nav-pill{background:#fff;color:var(--primary-dark)}
 .sidebar-foot{border-top:1px solid rgba(255,255,255,.08);padding:12px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
-.trial-side-card{
-  background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(217,119,6,.12));
-  border:1px solid rgba(245,158,11,.35);border-radius:11px;padding:9px 11px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;transition:.15s;
+
+/* BANNER LISENSI DI SIDEBAR & LOGIN */
+.lic-side-card{
+  padding:10px 12px;border-radius:11px;
+  background:rgba(217,119,6,.16);border:1px solid rgba(251,191,36,.3);
+  color:#FDE68A;font-size:11.5px;text-align:left;transition:.15s;
 }
-.trial-side-card:hover{background:rgba(245,158,11,.25)}
-.trial-side-card.pro{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35)}
-.trial-side-card b{display:block;font-size:11.5px;color:#FDE68A}
-.trial-side-card.pro b{color:#6EE7B7}
-.trial-side-card small{display:block;font-size:10px;color:#CBD5E1;margin-top:1px}
-.trial-side-btn{background:#F59E0B;color:#0F172A;font-size:10px;font-weight:800;padding:4px 8px;border-radius:7px;white-space:nowrap}
-.trial-side-card.pro .trial-side-btn{background:#10B981;color:#fff}
+.lic-side-card:hover{background:rgba(217,119,6,.26)}
+.lic-side-card.pro{
+  background:rgba(16,185,129,.15);border-color:rgba(52,211,153,.3);color:#A7F3D0;
+}
+.lic-side-card b{display:block;font-size:12px;margin-bottom:2px}
+.lic-side-card small{display:block;font-size:10.5px;opacity:.9}
+
+.login-lic-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;
+  padding:6px 12px;border-radius:99px;font-size:11.5px;font-weight:700;
+  background:var(--warn-light);color:#B45309;border:1px solid #FCD34D;cursor:pointer;
+}
+.login-lic-pill.pro{background:var(--primary-light);color:var(--primary-dark);border-color:#6EE7B7}
+
+/* MODAL AKTIVASI LISENSI */
+.lic-device-box{
+  background:var(--slate-900);color:#F8FAFC;padding:14px 16px;border-radius:14px;
+  margin-bottom:14px;text-align:center;border:1px solid var(--slate-700);
+}
+.lic-device-box small{display:block;font-size:11px;color:#94A3B8;margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px}
+.lic-device-code{font-family:monospace;font-size:20px;font-weight:800;color:#34D399;letter-spacing:1.5px}
+.lic-quota-bar{
+  display:flex;justify-content:space-between;gap:8px;padding:10px 12px;
+  background:var(--warn-light);border:1px solid #FCD34D;border-radius:11px;
+  font-size:12px;color:#92400E;margin-bottom:14px;font-weight:600;
+}
+.lic-quota-bar.expired{background:var(--danger-light);border-color:#FDA4AF;color:#9F1239}
+.lic-quota-bar.pro{background:var(--primary-light);border-color:#6EE7B7;color:var(--primary-deeper)}
 
 .logout-btn{
   width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9.5px;
@@ -260,15 +274,11 @@ svg{display:block}
 .tb-chip.connected{background:var(--primary-light);color:var(--primary-dark);border-color:#A7F3D0}
 .tb-chip.offline{background:var(--warn-light);color:#B45309;border-color:#FCD34D}
 .tb-chip.syncing{background:var(--blue-light);color:#1D4ED8;border-color:#BFDBFE}
-.tb-chip.trial-chip{background:var(--warn-light);color:#B45309;border-color:#FCD34D}
-.tb-chip.pro-chip{background:linear-gradient(135deg,#059669,#047857);color:#fff;border-color:#059669}
 .tb-chip svg{width:14px;height:14px}
 .net-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);flex-shrink:0}
 .tb-chip.offline .net-dot{background:var(--warn)}
 .tb-chip.syncing .net-dot{background:var(--blue);animation:pulseDot 1s infinite}
 @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
-.spin-svg{animation:spinAnim 1s linear infinite}
-@keyframes spinAnim{to{transform:rotate(360deg)}}
 
 .clock{
   display:flex;align-items:center;gap:7px;background:var(--slate-100);padding:7px 13px;
@@ -288,20 +298,6 @@ svg{display:block}
 .view{display:none;flex:1;min-height:0;flex-direction:column}
 .view.active{display:flex}
 .view-scroll{flex:1;min-height:0;overflow-y:auto;padding-right:4px}
-
-/* BANNER TRIAL DI ATAS HALAMAN */
-.trial-top-banner{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  background:linear-gradient(90deg,#FFFBEB,#FEF3C7);border:1px solid #FCD34D;
-  padding:9px 16px;border-radius:12px;margin-bottom:12px;flex-shrink:0;
-}
-.trial-top-banner.expired{
-  background:linear-gradient(90deg,#FFF1F2,#FFE4E6);border-color:#FDA4AF;
-}
-.ttb-left{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#92400E;font-weight:600}
-.trial-top-banner.expired .ttb-left{color:#9F1239}
-.ttb-left b{font-weight:800}
-.ttb-quota{font-size:11.5px;background:rgba(255,255,255,.75);padding:3px 9px;border-radius:99px;font-weight:700;color:#78350F}
 
 /* ============================================================
    KOMPONEN & CARD
@@ -813,36 +809,6 @@ table.tbl tbody tr:hover{background:#F8FAFC}
 .sync-banner.online{background:var(--primary-light);border-color:#A7F3D0}
 .sync-banner.offline{background:var(--warn-light);border-color:#FCD34D}
 
-/* ============================================================
-   HALAMAN LISENSI (TRIAL VS FULL VERSION PRO)
-   ============================================================ */
-.license-hero{
-  background:linear-gradient(135deg,#064E3B 0%,#0F172A 100%);
-  color:#fff;border-radius:18px;padding:24px;margin-bottom:18px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-}
-.license-hero.trial{background:linear-gradient(135deg,#92400E 0%,#1E293B 100%)}
-.license-hero.expired{background:linear-gradient(135deg,#9F1239 0%,#0F172A 100%)}
-.license-hero h2{font-size:20px;font-weight:800;margin-bottom:4px}
-.license-hero p{font-size:13px;color:#E2E8F0;max-width:540px;line-height:1.5}
-.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
-.plan-card{
-  border:2px solid var(--border);border-radius:16px;padding:20px;background:#fff;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.plan-card.pro{border-color:var(--primary);background:linear-gradient(180deg,#ECFDF5 0%,#FFFFFF 32%)}
-.plan-card h4{font-size:16px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between}
-.plan-price{font-size:22px;font-weight:800;color:var(--slate-900);margin:8px 0 14px}
-.plan-price small{font-size:12px;font-weight:600;color:var(--muted)}
-.plan-list{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--slate-700);margin-bottom:16px}
-.plan-list li{display:flex;align-items:center;gap:8px}
-.plan-list li svg{width:16px;height:16px;flex-shrink:0}
-.serial-box{
-  background:var(--slate-50);border:1.5px solid var(--border);border-radius:14px;padding:18px;
-}
-.serial-input-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.serial-input-row input{flex:1;min-width:220px;font-family:monospace;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;font-size:15px}
-
 /* LOGO / MODAL / TOAST / STRUK */
 .logo-settings{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
 .logo-preview-wrap{width:130px;height:130px;border-radius:16px;border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;background:var(--slate-50);overflow:hidden;flex-shrink:0}
@@ -895,7 +861,6 @@ table.tbl tbody tr:hover{background:#F8FAFC}
 .rp-total{font-size:13px;font-weight:800}
 .receipt-paper.w58 .rp-total{font-size:12px}
 .rp-foot{text-align:center;font-size:10px;margin-top:8px;white-space:pre-line;line-height:1.45}
-.rp-trial-wm{text-align:center;font-size:9.5px;font-weight:800;border:1px dashed #444;padding:3px 4px;margin-top:6px;letter-spacing:.4px}
 .rp-qr-wrap{margin-top:10px;padding-top:8px;border-top:1px dashed #666;text-align:center}
 .rp-qr-box{display:inline-block;padding:4px;background:#fff;border:1px solid #ddd}
 .rp-qr-box img,.rp-qr-box canvas{display:block;width:88px!important;height:88px!important;margin:0 auto}
@@ -923,7 +888,7 @@ table.tbl tbody tr:hover{background:#F8FAFC}
 .sidebar-toggle-input:checked~.sidebar-backdrop{opacity:1;visibility:visible}
 
 @media (max-width:900px) and (min-width:769px){
-.sidebar{width:225px}.stat-grid{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}.plan-grid{grid-template-columns:1fr}
+.sidebar{width:225px}.stat-grid{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}
 }
 
 @media (max-width:768px){
@@ -936,7 +901,7 @@ table.tbl tbody tr:hover{background:#F8FAFC}
 .topbar .tb-sub,.clock,.tb-user span{display:none}
 .content{padding:12px}
 .stat-grid{grid-template-columns:1fr 1fr!important;gap:9px;margin-bottom:12px}
-.dash-grid,.grid2,.grid3,.qr-location-grid,.plan-grid{grid-template-columns:1fr!important;gap:12px}
+.dash-grid,.grid2,.grid3,.qr-location-grid{grid-template-columns:1fr!important;gap:12px}
 #view-pos{padding-bottom:88px}
 .pos-search{flex-basis:100%;min-width:0}
 .pos-customer{width:100%}
@@ -959,8 +924,10 @@ table.tbl tbody tr:hover{background:#F8FAFC}
   <div class="login-box" id="loginBox">
     <div class="login-logo" id="loginLogo"></div>
     <h1 id="loginStoreName">Kasir Pintar Pro</h1>
-    <div class="sub" id="loginBranchHint">Pilih akun karyawan / owner untuk masuk</div>
-    <div id="loginLicensePill" class="login-license-pill trial" onclick="openQuickActivationModal()">⏳ Mode Trial · 7 Hari Tersisa</div>
+    <div class="sub" id="loginBranchHint" style="margin-bottom:12px">Pilih akun karyawan / owner untuk masuk</div>
+    <button type="button" class="login-lic-pill" id="loginLicensePill" onclick="openLicenseModal(false)">
+      <span id="loginLicPillText">Mode Trial · Klik untuk Aktivasi PRO</span>
+    </button>
     <div id="loginRoles">
       <div class="role-grid" id="loginUserGrid"></div>
     </div>
@@ -1008,21 +975,17 @@ table.tbl tbody tr:hover{background:#F8FAFC}
       <button class="nav-item" data-view="users" data-roles="owner" onclick="switchView('users')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span>Manajemen User</span></button>
       <button class="nav-item" data-view="history" data-roles="owner,kasir" onclick="switchView('history')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Riwayat &amp; Laporan</span></button>
 
-      <div class="nav-label">Sistem &amp; Lisensi</div>
-      <button class="nav-item" data-view="branches" data-roles="owner" onclick="switchView('branches')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Multi Cabang</span><span class="nav-pill pro-tag" id="navProBranch">PRO</span></button>
+      <div class="nav-label">Sistem &amp; Pengaturan</div>
+      <button class="nav-item" data-view="branches" data-roles="owner" onclick="switchView('branches')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Multi Cabang</span></button>
       <button class="nav-item" data-view="sync" data-roles="owner" onclick="switchView('sync')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>Online Sync</span><span class="nav-pill hidden" id="navSyncQueuePill">0</span></button>
       <button class="nav-item" data-view="settings" data-roles="owner" onclick="switchView('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Pengaturan</span></button>
       <button class="nav-item" data-view="backup" data-roles="owner" onclick="switchView('backup')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>Backup Database</span></button>
-      <button class="nav-item" data-view="license" data-roles="owner,kasir" onclick="switchView('license')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Lisensi &amp; Upgrade</span></button>
     </nav>
     <div class="sidebar-foot">
-      <div class="trial-side-card" id="sidebarLicenseCard" onclick="switchView('license')">
-        <div>
-          <b id="sideLicTitle">TRIAL VERSION</b>
-          <small id="sideLicSub">Sisa 7 hari · Maks 20 produk</small>
-        </div>
-        <span class="trial-side-btn" id="sideLicBtn">UPGRADE</span>
-      </div>
+      <button type="button" class="lic-side-card" id="sideLicenseCard" onclick="openLicenseModal(false)">
+        <b id="sideLicTitle">Mode Trial Aktif</b>
+        <small id="sideLicSub">Klik untuk Aktivasi Full Version</small>
+      </button>
       <button class="logout-btn" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Keluar</span></button>
     </div>
   </aside>
@@ -1034,8 +997,9 @@ table.tbl tbody tr:hover{background:#F8FAFC}
       <label for="sidebarToggle" class="hamburger-btn" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></label>
       <div><h1 id="pageTitle">Dashboard</h1><div class="tb-sub" id="pageSub">Ringkasan penjualan toko Anda</div></div>
       <div class="tb-right">
-        <button class="tb-chip trial-chip" id="topLicenseChip" onclick="switchView('license')" title="Status Versi Aplikasi">
-          <span id="topLicenseLabel">TRIAL · 7 Hari</span>
+        <button class="tb-chip" id="topLicenseChip" onclick="openLicenseModal(false)" title="Status Lisensi & ID Perangkat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="topLicenseLabel">Trial</span>
         </button>
         <button class="tb-chip connected" id="netSyncChip" onclick="onNetChipClick()" title="Status Koneksi & Sinkronisasi Cloud">
           <span class="net-dot"></span>
@@ -1051,21 +1015,6 @@ table.tbl tbody tr:hover{background:#F8FAFC}
     </header>
 
     <div class="content">
-      <!-- BANNER STATUS TRIAL (OTOMATIS HILANG JIKA FULL VERSION PRO) -->
-      <div class="trial-top-banner" id="trialTopBanner">
-        <div class="ttb-left">
-          <span>⏳</span>
-          <div>
-            <b id="ttbTitle">Anda menggunakan Trial Version (Sisa 7 hari masa percobaan)</b>
-            <div id="ttbDesc" style="font-size:11.5px;opacity:.9">Batas Trial: Maks. 20 produk, 30 transaksi, 1 cabang &amp; 2 akun kasir.</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="ttb-quota" id="ttbQuotaText">Produk: 8/20 · Nota: 0/30</span>
-          <button class="btn sm primary" onclick="switchView('license')">Aktivasi Full Version</button>
-        </div>
-      </div>
-
       <!-- DASHBOARD -->
       <section class="view" id="view-dashboard">
         <div class="view-scroll">
@@ -1542,95 +1491,11 @@ table.tbl tbody tr:hover{background:#F8FAFC}
         </div>
       </section>
 
-      <!-- LISENSI & UPGRADE (TRIAL VS FULL VERSION) -->
-      <section class="view" id="view-license">
-        <div class="view-scroll">
-          <div class="license-hero trial" id="licenseHeroBox">
-            <div>
-              <span class="badge warn" id="licHeroBadge" style="margin-bottom:8px">TRIAL VERSION</span>
-              <h2 id="licHeroTitle">Masa Uji Coba Gratis (Sisa 7 Hari)</h2>
-              <p id="licHeroDesc">Anda sedang menjalankan versi uji coba dengan batasan kuota produk, transaksi, dan cabang. Aktivasi ke Full Version (PRO) untuk membuka seluruh fitur tanpa batas selamanya.</p>
-            </div>
-            <div id="licHeroMeta" style="background:rgba(255,255,255,.12);padding:12px 16px;border-radius:12px;font-size:12px;line-height:1.6">
-              <div>ID Perangkat: <b id="licDeviceId">KPP-XXXX</b></div>
-              <div>Status: <b id="licStatusText">Trial Aktif</b></div>
-            </div>
-          </div>
-
-          <div class="plan-grid">
-            <div class="plan-card">
-              <div>
-                <h4>Trial Version <span class="badge gray">Gratis 7 Hari</span></h4>
-                <div class="plan-price">Rp 0 <small>/ 7 hari percobaan</small></div>
-                <ul class="plan-list">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Maksimal <b>20 Produk</b> di katalog</li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Maksimal <b>30 Transaksi</b> penjualan</li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Maksimal <b>1 Cabang</b> &amp; <b>2 Akun Kasir</b></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Terdapat watermark <i>"TRIAL VERSION"</i> di struk</li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Import Excel &amp; Cloud Sync dibatasi</li>
-                </ul>
-              </div>
-              <button class="btn ghost" disabled style="width:100%" id="btnPlanTrial">Paket Uji Coba</button>
-            </div>
-
-            <div class="plan-card pro">
-              <div>
-                <h4>Full Version (PRO) <span class="badge green">Unlimited Selamanya</span></h4>
-                <div class="plan-price" style="color:var(--primary-dark)">Aktivasi Lisensi <small>/ Sekali Bayar</small></div>
-                <ul class="plan-list">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <b>Produk &amp; Transaksi Unlimited</b> (Tanpa batas)</li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <b>Multi Cabang &amp; Multi Kasir Unlimited</b></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <b>Bebas Watermark Trial</b> pada struk belanja</li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Aktif penuh <b>Import Excel, Cloud Auto-Sync &amp; Laporan PDF</b></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Dukungan prioritas via WhatsApp</li>
-                </ul>
-              </div>
-              <button class="btn primary" style="width:100%" onclick="orderProViaWA()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                Pesan Kode Lisensi PRO via WA
-              </button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-head">
-              <div><h3>Aktivasi Kode Lisensi (Serial Key)</h3><span class="hint">Masukkan kode lisensi PRO untuk membuka semua fitur secara instan</span></div>
-              <button class="btn sm ghost" id="btnDeactivatePro" style="display:none" onclick="deactivateLicense()">Kembalikan ke Mode Trial</button>
-            </div>
-            <div class="serial-box">
-              <div style="font-size:12.5px;font-weight:700;color:var(--slate-700)">Kode Serial Lisensi Full Version</div>
-              <div class="serial-input-row">
-                <input type="text" class="input" id="licenseKeyInput" placeholder="Contoh: KPP-PRO-2026-FULL">
-                <button class="btn primary" onclick="activateLicenseFromInput('licenseKeyInput')">Aktifkan Full Version</button>
-              </div>
-              <div class="hint-text" style="margin-top:10px">
-                Kode demo pengujian yang tersedia: <b>KPP-PRO-2026-FULL</b> atau <b>KASIR-UNLIMITED-PRO</b>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </div>
   </main>
 </div>
 
 <!-- MODALS -->
-<!-- MODAL UPGRADE / AKTIVASI CEPAT -->
-<div class="modal-overlay hidden" id="upgradeModal"><div class="modal sm"><div class="modal-head"><h3 id="upgradeModalTitle">Upgrade ke Full Version (PRO)</h3><button class="modal-close" onclick="closeModal('upgradeModal')">&times;</button></div><div class="modal-body">
-  <div style="background:var(--warn-light);border:1px solid #FCD34D;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:12.5px;color:#92400E;line-height:1.5" id="upgradeModalReason">
-    Fitur atau batas kuota Trial Version telah tercapai. Aktifkan Full Version (PRO) untuk membuka akses tanpa batas.
-  </div>
-  <label class="fld">
-    <span>Masukkan Kode Serial Lisensi PRO</span>
-    <input type="text" class="input" id="quickLicenseInput" placeholder="KPP-PRO-2026-FULL" style="font-family:monospace;font-weight:800;text-transform:uppercase;letter-spacing:1px">
-  </label>
-  <div class="hint-text" style="margin-bottom:10px">Kode uji coba: <b>KPP-PRO-2026-FULL</b></div>
-</div><div class="modal-foot">
-  <button class="btn ghost" onclick="orderProViaWA()">Beli Lisensi WA</button>
-  <button class="btn primary" onclick="activateLicenseFromInput('quickLicenseInput')">Aktifkan Sekarang</button>
-</div></div></div>
-
 <div class="modal-overlay hidden" id="productModal"><div class="modal"><div class="modal-head"><h3 id="productModalTitle">Tambah Produk</h3><button class="modal-close" onclick="closeModal('productModal')">&times;</button></div><div class="modal-body">
 <input type="hidden" id="pf_id">
 <div class="prod-img-picker">
@@ -1838,6 +1703,48 @@ table.tbl tbody tr:hover{background:#F8FAFC}
 <p class="hint-text" id="scannerHintText" style="margin-top:10px">Arahkan kamera ke Barcode atau QR Code produk</p>
 </div><div class="modal-foot"><button class="btn ghost" onclick="closeBarcodeScanner()">Tutup Kamera</button></div></div></div>
 
+<!-- MODAL LISENSI TRIAL & AKTIVASI FULL VERSION (1 PERANGKAT) -->
+<div class="modal-overlay hidden" id="licenseModal" style="z-index:1100">
+  <div class="modal sm">
+    <div class="modal-head">
+      <h3 id="licModalTitle">Aktivasi Lisensi Full Version</h3>
+      <button class="modal-close" id="licModalCloseBtn" onclick="closeModal('licenseModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="lic-quota-bar" id="licQuotaBar">
+        <span id="licQuotaLeft">Sisa Masa Trial: 7 Hari</span>
+        <span id="licQuotaRight">0 / 30 Transaksi</span>
+      </div>
+
+      <div class="lic-device-box">
+        <small>ID Perangkat Anda (Kirim ke Admin untuk Aktivasi)</small>
+        <div class="lic-device-code" id="licDeviceIdDisplay">DEV-XXXX-XXXX</div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+          <button type="button" class="btn sm ghost" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)" onclick="copyDeviceIdToClipboard()">Salin ID Perangkat</button>
+          <button type="button" class="btn sm primary" onclick="requestLicenseViaWA()">Minta Serial ke WA Admin</button>
+        </div>
+      </div>
+
+      <div id="licActivationForm">
+        <label class="fld" style="margin-bottom:8px">
+          <span>Masukkan Kode Serial Lisensi (Dari Generator Lisensi)</span>
+          <input type="text" class="input" id="licSerialInput" placeholder="KPP1-XXXX-XXXX-XXXX" style="font-family:monospace;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;text-align:center">
+        </label>
+        <p class="hint-text" style="margin-bottom:0">Satu kode serial hanya berlaku permanen untuk <b>1 ID Perangkat</b> di atas.</p>
+      </div>
+
+      <div id="licActiveInfoBox" class="hidden" style="text-align:center;padding:8px 0">
+        <span class="badge green" style="font-size:12px;padding:6px 14px">✓ LISENSI FULL VERSION (PRO) AKTIF</span>
+        <p class="hint-text" style="margin-top:8px">Perangkat ini sudah teraktivasi penuh tanpa batas waktu dan tanpa batas jumlah transaksi.</p>
+      </div>
+    </div>
+    <div class="modal-foot" id="licModalFooter">
+      <button type="button" class="btn ghost" id="licLaterBtn" onclick="closeModal('licenseModal')">Nanti Saja</button>
+      <button type="button" class="btn primary" id="licActivateBtn" onclick="activateDeviceSerial()">Aktivasi Sekarang</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL STRUK -->
 <div class="modal-overlay hidden" id="receiptModal"><div class="receipt-modal-box"><div class="receipt-shell"><div class="receipt-paper" id="receiptPaper"></div></div><div class="receipt-actions no-print">
 <button class="btn blue" id="btnPrintBT" onclick="printBluetoothReceipt()">Cetak Thermal BT</button>
@@ -1849,6 +1756,215 @@ table.tbl tbody tr:hover{background:#F8FAFC}
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
+/* ============================================================
+   SISTEM LISENSI TRIAL & AKTIVASI FULL VERSION (1 PERANGKAT)
+   Rumus kriptografi identik dengan license_generator.html
+   ============================================================ */
+const LIC_HW_KEY      = 'kpp_hw_fingerprint_id';
+const LIC_BOUND_KEY   = 'kpp_bound_device_license_v1';
+const LIC_TRIAL_KEY   = 'kpp_trial_meta_v1';
+const LIC_SECRET_SALT = 'KPP-SINGLE-DEVICE-LOCK-2026-SECURE';
+const ADMIN_WA_NUMBER = '6281234567890'; // Ganti dengan nomor WhatsApp Anda sebagai penjual/admin
+
+const TRIAL_MAX_DAYS  = 7;   // Batas masa percobaan (7 hari)
+const TRIAL_MAX_TRX   = 30;  // Batas transaksi percobaan (30 transaksi)
+
+function computeHashHex(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).toUpperCase().padStart(12, '0');
+}
+
+function getHardwareDeviceId() {
+  const savedHw = localStorage.getItem(LIC_HW_KEY);
+  if (savedHw) return savedHw;
+  const rawSignals = [
+    navigator.userAgent || '',
+    navigator.language || '',
+    navigator.platform || '',
+    screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+    new Date().getTimezoneOffset(),
+    navigator.hardwareConcurrency || 4,
+    navigator.deviceMemory || 4
+  ].join('|');
+  const hex = computeHashHex(rawSignals);
+  const devId = 'DEV-' + hex.slice(0, 4) + '-' + hex.slice(4, 8);
+  localStorage.setItem(LIC_HW_KEY, devId);
+  return devId;
+}
+
+function createSerialForDevice(deviceId) {
+  const cleanId = String(deviceId || '').trim().toUpperCase();
+  if (!cleanId) return '';
+  const sig1 = computeHashHex(LIC_SECRET_SALT + '::' + cleanId + '::PART1');
+  const sig2 = computeHashHex(cleanId + '::' + LIC_SECRET_SALT + '::PART2');
+  return `KPP1-${sig1.slice(0, 4)}-${sig1.slice(4, 8)}-${sig2.slice(0, 4)}`;
+}
+
+function validateSerialForDevice(deviceId, serialKey) {
+  const expected = createSerialForDevice(deviceId);
+  return expected !== '' && expected === String(serialKey || '').trim().toUpperCase();
+}
+
+function getTrialMeta() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LIC_TRIAL_KEY) || 'null');
+    if (raw && typeof raw.startedAt === 'number') return raw;
+  } catch (e) {}
+  const initMeta = { startedAt: Date.now() };
+  localStorage.setItem(LIC_TRIAL_KEY, JSON.stringify(initMeta));
+  return initMeta;
+}
+
+function getLicenseState() {
+  const devId = getHardwareDeviceId();
+  try {
+    const bound = JSON.parse(localStorage.getItem(LIC_BOUND_KEY) || 'null');
+    if (bound && validateSerialForDevice(devId, bound.serial)) {
+      return { isPro: true, expired: false, deviceId: devId, serial: bound.serial, daysLeft: 9999, trxCount: 0, trxLeft: 9999 };
+    }
+  } catch (e) {}
+
+  const meta = getTrialMeta();
+  const elapsedDays = Math.floor((Date.now() - meta.startedAt) / 86400000);
+  const daysLeft = Math.max(0, TRIAL_MAX_DAYS - elapsedDays);
+  const trxCount = (DB && Array.isArray(DB.transactions)) ? DB.transactions.length : 0;
+  const trxLeft = Math.max(0, TRIAL_MAX_TRX - trxCount);
+  const expired = (elapsedDays >= TRIAL_MAX_DAYS) || (trxCount >= TRIAL_MAX_TRX);
+
+  return { isPro: false, expired, deviceId: devId, serial: '', daysLeft, trxCount, trxLeft };
+}
+
+function updateLicenseUI() {
+  const st = getLicenseState();
+
+  const loginPill = $('#loginLicensePill');
+  const loginPillTxt = $('#loginLicPillText');
+  if (loginPill && loginPillTxt) {
+    loginPill.classList.toggle('pro', st.isPro);
+    loginPillTxt.textContent = st.isPro
+      ? `✓ Full Version PRO (${st.deviceId})`
+      : (st.expired ? '⚠ Masa Trial Habis · Klik Aktivasi PRO' : `Mode Trial (${st.daysLeft} hari / ${st.trxLeft} trx tersisa) · Aktivasi`);
+  }
+
+  const sideCard = $('#sideLicenseCard');
+  const sideTitle = $('#sideLicTitle');
+  const sideSub = $('#sideLicSub');
+  if (sideCard && sideTitle && sideSub) {
+    sideCard.classList.toggle('pro', st.isPro);
+    if (st.isPro) {
+      sideTitle.textContent = '✓ Full Version (PRO)';
+      sideSub.textContent = 'Lisensi Aktif: ' + st.deviceId;
+    } else if (st.expired) {
+      sideTitle.textContent = '⚠ Masa Trial Habis';
+      sideSub.textContent = 'Klik di sini untuk aktivasi PRO';
+    } else {
+      sideTitle.textContent = `Mode Trial (${st.trxLeft} Trx Lagi)`;
+      sideSub.textContent = `Sisa ${st.daysLeft} hari · Klik upgrade PRO`;
+    }
+  }
+
+  const topChip = $('#topLicenseChip');
+  const topLbl = $('#topLicenseLabel');
+  if (topChip && topLbl) {
+    topChip.classList.remove('connected', 'offline');
+    if (st.isPro) {
+      topChip.classList.add('connected');
+      topLbl.textContent = 'PRO';
+    } else {
+      topChip.classList.add('offline');
+      topLbl.textContent = st.expired ? 'Trial Habis' : `Trial (${st.trxLeft})`;
+    }
+  }
+}
+
+function openLicenseModal(forceLock = false) {
+  const st = getLicenseState();
+  $('#licDeviceIdDisplay').textContent = st.deviceId;
+
+  const qBar = $('#licQuotaBar');
+  const qLeft = $('#licQuotaLeft');
+  const qRight = $('#licQuotaRight');
+  qBar.classList.remove('expired', 'pro');
+
+  if (st.isPro) {
+    $('#licModalTitle').textContent = 'Status Lisensi Perangkat';
+    qBar.classList.add('pro');
+    qLeft.textContent = 'Status: FULL VERSION (PRO)';
+    qRight.textContent = 'Unlimited Transaksi';
+    $('#licActivationForm').classList.add('hidden');
+    $('#licActiveInfoBox').classList.remove('hidden');
+    $('#licActivateBtn').classList.add('hidden');
+    $('#licLaterBtn').textContent = 'Tutup';
+    $('#licLaterBtn').classList.remove('hidden');
+    $('#licModalCloseBtn').classList.remove('hidden');
+  } else {
+    $('#licActivationForm').classList.remove('hidden');
+    $('#licActiveInfoBox').classList.add('hidden');
+    $('#licActivateBtn').classList.remove('hidden');
+    $('#licSerialInput').value = '';
+
+    if (st.expired || forceLock) {
+      $('#licModalTitle').textContent = 'Masa Trial Berakhir — Aktivasi PRO';
+      qBar.classList.add('expired');
+      qLeft.textContent = 'Kuota Trial Habis';
+      qRight.textContent = `${st.trxCount} / ${TRIAL_MAX_TRX} Transaksi`;
+      $('#licLaterBtn').classList.add('hidden');
+      $('#licModalCloseBtn').classList.add('hidden');
+    } else {
+      $('#licModalTitle').textContent = 'Upgrade ke Full Version (PRO)';
+      qLeft.textContent = `Sisa Trial: ${st.daysLeft} Hari`;
+      qRight.textContent = `${st.trxCount} / ${TRIAL_MAX_TRX} Transaksi`;
+      $('#licLaterBtn').textContent = 'Lanjut Trial';
+      $('#licLaterBtn').classList.remove('hidden');
+      $('#licModalCloseBtn').classList.remove('hidden');
+    }
+  }
+  openModal('licenseModal');
+}
+
+function copyDeviceIdToClipboard() {
+  const devId = getHardwareDeviceId();
+  navigator.clipboard.writeText(devId)
+    .then(() => toast('ID Perangkat disalin: ' + devId))
+    .catch(() => toast('ID Perangkat Anda: ' + devId, 'warn'));
+}
+
+function requestLicenseViaWA() {
+  const devId = getHardwareDeviceId();
+  const storeName = (DB && DB.settings && DB.settings.storeName) ? DB.settings.storeName : 'Toko Baru';
+  const msg = [
+    `Halo Admin, saya ingin aktivasi *Kasir Pintar Pro (Full Version)* 1 Perangkat.`,
+    `Nama Toko: ${storeName}`,
+    `ID Perangkat: *${devId}*`,
+    `Mohon info kode serial lisensinya. Terima kasih.`
+  ].join('\n');
+  window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function activateDeviceSerial() {
+  const devId = getHardwareDeviceId();
+  const serial = ($('#licSerialInput').value || '').trim().toUpperCase();
+  if (!serial) {
+    toast('Masukkan Kode Serial Lisensi terlebih dahulu', 'warn');
+    return;
+  }
+  if (!validateSerialForDevice(devId, serial)) {
+    toast('Kode Serial tidak valid atau tidak cocok untuk ID Perangkat ini!', 'error');
+    return;
+  }
+  localStorage.setItem(LIC_BOUND_KEY, JSON.stringify({ deviceId: devId, serial, boundAt: Date.now() }));
+  updateLicenseUI();
+  closeModal('licenseModal');
+  toast('Selamat! Kasir Pintar Pro Full Version berhasil diaktifkan!');
+}
+
 /* ============================================================
    UTILITAS & KONFIRMASI AMAN (TANPA alert/confirm BROWSER)
    ============================================================ */
@@ -1898,172 +2014,6 @@ function switchSubTab(prefix, tab, btn) {
   if (btn && btn.parentElement) {
     $$('.tab-btn', btn.parentElement).forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-  }
-}
-
-/* ============================================================
-   SISTEM TRIAL VERSION & FULL VERSION (PRO)
-   ============================================================ */
-const TRIAL_DAYS = 7;
-const TRIAL_LIMITS = {
-  maxProducts: 20,
-  maxTransactions: 30,
-  maxBranches: 1,
-  maxUsers: 2
-};
-const VALID_PRO_KEYS = [
-  'KPP-PRO-2026-FULL',
-  'KASIR-UNLIMITED-PRO',
-  'KPP-FULL-9988-7766'
-];
-
-function getDeviceCode() {
-  if (!DB.license) DB.license = { isPro: false, trialStartedAt: Date.now(), key: '', activatedAt: null, deviceId: '' };
-  if (!DB.license.deviceId) {
-    DB.license.deviceId = 'KPP-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-    saveDB();
-  }
-  return DB.license.deviceId;
-}
-
-function getLicenseInfo() {
-  if (!DB.license) DB.license = { isPro: false, trialStartedAt: Date.now(), key: '', activatedAt: null, deviceId: '' };
-  const isPro = !!DB.license.isPro;
-  const start = DB.license.trialStartedAt || Date.now();
-  const elapsedDays = Math.floor((Date.now() - start) / (1000 * 60 * 60 * 24));
-  const daysLeft = Math.max(0, TRIAL_DAYS - elapsedDays);
-  const isExpired = !isPro && daysLeft === 0;
-  return {
-    isPro,
-    daysLeft,
-    isExpired,
-    key: DB.license.key || '',
-    activatedAt: DB.license.activatedAt,
-    deviceId: getDeviceCode()
-  };
-}
-
-function promptUpgrade(reasonText) {
-  $('#upgradeModalReason').textContent = reasonText || 'Batas kuota Trial Version telah tercapai. Masukkan kode lisensi PRO untuk membuka semua fitur tanpa batas.';
-  $('#quickLicenseInput').value = '';
-  openModal('upgradeModal');
-}
-
-function openQuickActivationModal() {
-  const info = getLicenseInfo();
-  if (info.isPro) {
-    toast('Aplikasi sudah aktif pada Full Version (PRO)!', 'success');
-    return;
-  }
-  promptUpgrade(info.isExpired
-    ? 'Masa percobaan Trial 7 hari Anda telah berakhir. Masukkan kode lisensi Full Version (PRO) untuk melanjutkan.'
-    : `Anda sedang dalam masa Trial Version (sisa ${info.daysLeft} hari). Masukkan kode lisensi PRO untuk membuka semua batasan.`
-  );
-}
-
-function activateLicenseFromInput(inputId) {
-  const inp = $('#' + inputId);
-  const raw = (inp ? inp.value : '').trim().toUpperCase();
-  if (!raw) { toast('Masukkan kode lisensi terlebih dahulu', 'warn'); return; }
-  const isValid = VALID_PRO_KEYS.includes(raw) || /^KPP-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(raw);
-  if (!isValid) {
-    toast('Kode lisensi tidak valid! Gunakan: KPP-PRO-2026-FULL', 'error');
-    return;
-  }
-  DB.license.isPro = true;
-  DB.license.key = raw;
-  DB.license.activatedAt = Date.now();
-  saveDB();
-  closeModal('upgradeModal');
-  updateLicenseUI();
-  toast('Selamat! Aplikasi berhasil diaktifkan ke Full Version (PRO) 🎉');
-}
-
-function deactivateLicense() {
-  DB.license.isPro = false;
-  DB.license.key = '';
-  DB.license.activatedAt = null;
-  saveDB();
-  updateLicenseUI();
-  toast('Aplikasi dikembalikan ke mode Trial Version', 'warn');
-}
-
-function orderProViaWA() {
-  const devId = getDeviceCode();
-  const store = (DB.settings && DB.settings.storeName) ? DB.settings.storeName : 'Toko Saya';
-  const msg = `Halo Admin Kasir Pintar Pro,\nSaya ingin memesan Kode Lisensi *FULL VERSION (PRO)*.\n\nNama Toko: ${store}\nID Perangkat: *${devId}*\n\nMohon info pembayaran & aktivasi. Terima kasih.`;
-  window.open('https://wa.me/6281234567890?text=' + encodeURIComponent(msg), '_blank');
-}
-
-function updateLicenseUI() {
-  if (!DB) return;
-  const info = getLicenseInfo();
-  const prodCount = (DB.products || []).length;
-  const trxCount = (DB.transactions || []).length;
-
-  // 1. Login screen badge
-  const loginPill = $('#loginLicensePill');
-  if (loginPill) {
-    loginPill.className = 'login-license-pill ' + (info.isPro ? 'pro' : (info.isExpired ? 'expired' : 'trial'));
-    loginPill.textContent = info.isPro
-      ? '⭐ FULL VERSION (PRO) · AKTIF'
-      : (info.isExpired ? '⚠️ TRIAL EXPIRED · Klik untuk Aktivasi PRO' : `⏳ Trial Version · Sisa ${info.daysLeft} Hari`);
-  }
-
-  // 2. Topbar chip
-  const topChip = $('#topLicenseChip');
-  const topLbl = $('#topLicenseLabel');
-  if (topChip && topLbl) {
-    topChip.className = 'tb-chip ' + (info.isPro ? 'pro-chip' : 'trial-chip');
-    topLbl.textContent = info.isPro ? '⭐ PRO FULL' : (info.isExpired ? 'TRIAL HABIS' : `TRIAL · ${info.daysLeft} Hari`);
-  }
-
-  // 3. Sidebar footer card
-  const sideCard = $('#sidebarLicenseCard');
-  if (sideCard) {
-    sideCard.classList.toggle('pro', info.isPro);
-    $('#sideLicTitle').textContent = info.isPro ? 'FULL VERSION (PRO)' : 'TRIAL VERSION';
-    $('#sideLicSub').textContent = info.isPro
-      ? 'Semua fitur aktif unlimited'
-      : (info.isExpired ? 'Masa uji coba berakhir' : `Sisa ${info.daysLeft} hari · Maks ${TRIAL_LIMITS.maxProducts} produk`);
-    $('#sideLicBtn').textContent = info.isPro ? 'AKTIF' : 'UPGRADE';
-  }
-
-  // 4. Tag PRO di menu Multi Cabang
-  const proBranchTag = $('#navProBranch');
-  if (proBranchTag) proBranchTag.classList.toggle('hidden', info.isPro);
-
-  // 5. Top Banner di halaman utama
-  const banner = $('#trialTopBanner');
-  if (banner) {
-    banner.classList.toggle('hidden', info.isPro);
-    banner.classList.toggle('expired', info.isExpired);
-    if (!info.isPro) {
-      $('#ttbTitle').textContent = info.isExpired
-        ? 'Masa Uji Coba (Trial Version) Telah Berakhir!'
-        : `Anda menggunakan Trial Version (Sisa ${info.daysLeft} hari masa percobaan)`;
-      $('#ttbDesc').textContent = `Batas Trial: Maks. ${TRIAL_LIMITS.maxProducts} produk, ${TRIAL_LIMITS.maxTransactions} transaksi, ${TRIAL_LIMITS.maxBranches} cabang & ${TRIAL_LIMITS.maxUsers} akun kasir.`;
-      $('#ttbQuotaText').textContent = `Produk: ${prodCount}/${TRIAL_LIMITS.maxProducts} · Nota: ${trxCount}/${TRIAL_LIMITS.maxTransactions}`;
-    }
-  }
-
-  // 6. Halaman Lisensi & Upgrade
-  const hero = $('#licenseHeroBox');
-  if (hero) {
-    hero.className = 'license-hero ' + (info.isPro ? '' : (info.isExpired ? 'expired' : 'trial'));
-    const hBadge = $('#licHeroBadge');
-    hBadge.className = 'badge ' + (info.isPro ? 'green' : (info.isExpired ? 'red' : 'warn'));
-    hBadge.textContent = info.isPro ? 'FULL VERSION (PRO)' : (info.isExpired ? 'TRIAL EXPIRED' : 'TRIAL VERSION');
-    $('#licHeroTitle').textContent = info.isPro
-      ? 'Lisensi Full Version (PRO) Aktif Selamanya'
-      : (info.isExpired ? 'Masa Trial 7 Hari Telah Habis' : `Masa Uji Coba Gratis (Sisa ${info.daysLeft} Hari)`);
-    $('#licHeroDesc').textContent = info.isPro
-      ? 'Terima kasih! Seluruh fitur kasir, multi cabang, import Excel, dan cloud auto-sync telah terbuka tanpa batas.'
-      : 'Anda sedang menjalankan versi uji coba dengan batasan kuota produk, transaksi, dan cabang. Aktivasi ke Full Version (PRO) untuk membuka seluruh fitur tanpa batas.';
-    $('#licDeviceId').textContent = info.deviceId;
-    $('#licStatusText').textContent = info.isPro ? `PRO (${info.key})` : (info.isExpired ? 'Expired' : `Trial (${info.daysLeft} hari)`);
-    if ($('#licenseKeyInput')) $('#licenseKeyInput').value = info.key;
-    if ($('#btnDeactivatePro')) $('#btnDeactivatePro').style.display = info.isPro ? '' : 'none';
   }
 }
 
@@ -2118,7 +2068,7 @@ function downloadQRCanvasFromBox(boxEl, filename) {
 }
 
 /* ============================================================
-   DATABASE V2 + ANTREAN AUTO-SYNC OFFLINE + LISENSI
+   DATABASE V2 + ANTREAN AUTO-SYNC OFFLINE
    ============================================================ */
 const DB_KEY = 'kasirpintar_pro_db_v2';
 const DEFAULT_SETTINGS = {
@@ -2184,7 +2134,6 @@ function loadDB() {
       const mergedCats = Array.from(new Set(['Umum', ...savedCats, ...prodCats]));
 
       DB = {
-        license: Object.assign({ isPro: false, trialStartedAt: Date.now(), key: '', activatedAt: null, deviceId: '' }, p.license || {}),
         branches: Array.isArray(p.branches) && p.branches.length ? p.branches : defaultBranches(),
         activeBranchId: p.activeBranchId || 'br_main',
         users: Array.isArray(p.users) && p.users.length ? p.users : defaultUsers(),
@@ -2204,12 +2153,10 @@ function loadDB() {
         syncQueue: Array.isArray(p.syncQueue) ? p.syncQueue : [],
         settings: Object.assign({}, DEFAULT_SETTINGS, p.settings || {})
       };
-      getDeviceCode();
       return;
     }
   } catch (e) { console.warn('DB init fallback', e); }
   DB = {
-    license: { isPro: false, trialStartedAt: Date.now(), key: '', activatedAt: null, deviceId: 'KPP-' + Math.random().toString(36).substring(2, 8).toUpperCase() },
     branches: defaultBranches(), activeBranchId: 'br_main', users: defaultUsers(),
     customers: defaultCustomers(), vouchers: defaultVouchers(), categories: defaultCategories(), opnames: [],
     products: defaultProducts(), transactions: [], pendings: [], suppliers: [],
@@ -2241,7 +2188,6 @@ function renderLogos() {
   if ($('#loginStoreName')) $('#loginStoreName').textContent = name;
   if ($('#brandName')) $('#brandName').textContent = name;
   renderBranchSwitcher();
-  updateLicenseUI();
 }
 function renderBranchSwitcher() {
   const sel = $('#branchSwitcher'); if (!sel) return;
@@ -2350,11 +2296,16 @@ function submitPin() {
 function startApp() {
   $('#loginScreen').classList.add('hidden'); $('#app').classList.remove('hidden');
   renderLogos(); applySession(); fillSettingsFields(); renderLogoPreview(); updatePendingCount(); updateKasbonBadge();
-  updateNetSyncUI(); updateLicenseUI();
+  updateNetSyncUI();
+  updateLicenseUI();
   switchView(session.role === 'owner' ? 'dashboard' : 'pos');
   if (!startApp._clk) { startApp._clk = true; updateClock(); setInterval(updateClock, 1000); }
-  if (navigator.onLine && DB.settings.syncUrl && (DB.syncQueue || []).length > 0 && getLicenseInfo().isPro) {
+  if (navigator.onLine && DB.settings.syncUrl && (DB.syncQueue || []).length > 0) {
     flushSyncQueue(true);
+  }
+  const lic = getLicenseState();
+  if (lic.expired) {
+    setTimeout(() => openLicenseModal(true), 300);
   }
 }
 function applySession() {
@@ -2373,7 +2324,7 @@ function applySession() {
 }
 function logout() {
   session = null; selectedLoginUser = null; pinBuffer = '';
-  $('#app').classList.add('hidden'); $('#loginScreen').classList.remove('hidden'); backToRoles(); renderLogos();
+  $('#app').classList.add('hidden'); $('#loginScreen').classList.remove('hidden'); backToRoles(); renderLogos(); updateLicenseUI();
 }
 function updateClock() {
   const el = $('#clockText'); if (!el) return;
@@ -2399,8 +2350,7 @@ const VIEW_META = {
   branches:   { title: 'Multi Cabang',          sub: 'Kelola cabang & QR lokasi peta toko' },
   sync:       { title: 'Online Sync',           sub: 'Auto-sync online & antrean offline otomatis' },
   settings:   { title: 'Pengaturan',            sub: 'Profil toko, logo, QR lokasi peta & WhatsApp' },
-  backup:     { title: 'Backup Database',       sub: 'Cadangkan & pulihkan data' },
-  license:    { title: 'Lisensi & Upgrade',     sub: 'Status Trial Version & Aktivasi Full Version (PRO)' }
+  backup:     { title: 'Backup Database',       sub: 'Cadangkan & pulihkan data' }
 };
 function switchView(view) {
   const target = $('#view-' + view); if (!target) return;
@@ -2412,8 +2362,6 @@ function switchView(view) {
   $('#pageTitle').textContent = meta.title;
   $('#pageSub').textContent = meta.sub + (br ? ' · ' + br.name : '');
   const tg = $('#sidebarToggle'); if (tg) tg.checked = false;
-
-  updateLicenseUI();
 
   if (view === 'dashboard') renderDashboard();
   if (view === 'pos') { populatePosCustomers(); renderPosCatalog(); renderCart(); renderPosSuggest(true); updatePendingCount(); }
@@ -2430,7 +2378,6 @@ function switchView(view) {
   if (view === 'branches') renderBranchesTable();
   if (view === 'sync') fillSyncFields();
   if (view === 'settings') { fillSettingsFields(); renderLogoPreview(); updateSettingsMapQRPreview(); }
-  if (view === 'license') updateLicenseUI();
 }
 
 /* ============================================================
@@ -2904,20 +2851,15 @@ function applyDiscount() { pos.discType=$('#discType').value; pos.discValue=Math
 function openTaxModal() { $('#taxPercentInput').value=pos.taxPercent; $('#extraFeeInput').value=pos.extraFee; openModal('taxModal'); }
 function applyTax() { pos.taxPercent=Math.min(100,Math.max(0,num($('#taxPercentInput').value))); pos.extraFee=Math.max(0,num($('#extraFeeInput').value)); closeModal('taxModal'); updateTotals(); toast('Pajak/biaya diterapkan'); }
 
-/* PEMBAYARAN & KASBON (CEK KUOTA TRIAL) */
+/* PEMBAYARAN & KASBON (DENGAN CEK TRIAL / LISENSI) */
 function openPayModal() {
-  if (!pos.cart.length) { toast('Keranjang masih kosong','warn'); return; }
-  const lic = getLicenseInfo();
-  if (!lic.isPro) {
-    if (lic.isExpired) {
-      promptUpgrade('Masa percobaan Trial Version (7 hari) telah berakhir. Aktivasi ke Full Version (PRO) untuk melanjutkan transaksi kasir.');
-      return;
-    }
-    if ((DB.transactions || []).length >= TRIAL_LIMITS.maxTransactions) {
-      promptUpgrade(`Batas maksimal ${TRIAL_LIMITS.maxTransactions} transaksi pada Trial Version telah tercapai. Upgrade ke Full Version (PRO) untuk transaksi tanpa batas.`);
-      return;
-    }
+  const lic = getLicenseState();
+  if (lic.expired) {
+    toast('Masa Trial telah habis! Silakan aktivasi Full Version terlebih dahulu.', 'error');
+    openLicenseModal(true);
+    return;
   }
+  if (!pos.cart.length) { toast('Keranjang masih kosong','warn'); return; }
   const t = calcTotals();
   $('#payTotal').textContent = rp(t.total);
   const custLine = $('#payCustomerLine');
@@ -2963,6 +2905,12 @@ function updatePayModalAmounts() {
 
 let lastReceiptTx = null;
 function confirmPayment() {
+  const lic = getLicenseState();
+  if (lic.expired) {
+    closeModal('payModal');
+    openLicenseModal(true);
+    return;
+  }
   if (!pos.cart.length) { toast('Keranjang kosong','warn'); return; }
   const t = calcTotals();
   const paid = pos.payMethod === 'Tunai' || pos.payMethod === 'Kasbon' ? Math.max(0, num($('#payPaid').value)) : t.total;
@@ -3024,9 +2972,9 @@ function confirmPayment() {
   };
   DB.transactions.unshift(tx);
   saveDB();
+  updateLicenseUI();
 
   enqueueSyncEvent('transaction', tx);
-  updateLicenseUI();
 
   closeModal('payModal');
   lastReceiptTx = tx;
@@ -3078,12 +3026,11 @@ function loadPending(id) {
 function deletePending(id) { DB.pendings=DB.pendings.filter(p=>p.id!==id); saveDB(); updatePendingCount(); renderPendingList(); toast('Pesanan dihapus','warn'); }
 
 /* ============================================================
-   STRUK + QR CODE PETA LOKASI + WATERMARK TRIAL
+   STRUK + QR CODE PETA LOKASI
    ============================================================ */
 function renderReceipt(tx) {
   const paper = $('#receiptPaper'); if (!paper) return;
   const st = DB.settings; const logo = getLogo(); const is58 = String(st.receiptWidth) === '58';
-  const lic = getLicenseInfo();
   paper.className = 'receipt-paper' + (is58 ? ' w58' : '');
   const br = DB.branches.find(b => b.id === tx.branchId) || getActiveBranch();
   const addr = (br && br.address) ? br.address : st.address;
@@ -3129,7 +3076,6 @@ function renderReceipt(tx) {
     }
     <div class="rp-line"></div>
     <div class="rp-foot">${esc(st.footer || '')}</div>
-    ${!lic.isPro ? `<div class="rp-trial-wm">*** DIBUAT DENGAN TRIAL VERSION ***</div>` : ''}
     ${showQr ? `
       <div class="rp-qr-wrap">
         <div class="rp-qr-box" id="receiptMapQrBox"></div>
@@ -3179,7 +3125,6 @@ async function printBluetoothReceipt() {
   if (!btCharacteristic) { await connectBluetoothPrinter(); if (!btCharacteristic) return; }
   if (!lastReceiptTx) return;
   const tx = lastReceiptTx; const st = DB.settings;
-  const lic = getLicenseInfo();
   const w = String(st.receiptWidth) === '58' ? 32 : 42;
   const line = '-'.repeat(w) + '\n';
   const pad = (l, r) => {
@@ -3207,9 +3152,6 @@ async function printBluetoothReceipt() {
   txt += pad(`Bayar (${tx.method})`, rp(tx.paidAmount != null ? tx.paidAmount : tx.paid));
   txt += pad('Kembali', rp(tx.change));
   txt += line + '\x1B\x61\x01' + (st.footer || 'Terima kasih!') + '\n';
-  if (!lic.isPro) {
-    txt += '[ TRIAL VERSION ]\n';
-  }
   if (st.showMapOnReceipt !== false) {
     txt += (st.mapLabel || 'Peta Lokasi Toko:') + '\n' + getEffectiveStoreMapUrl() + '\n';
   }
@@ -3297,67 +3239,62 @@ function renderKasbonTable() {
   const allKasbon = branchTransactions().filter(t => t.method === 'Kasbon' || t.status === 'Belum Lunas');
   const unpaidTotal = allKasbon.filter(t => t.status === 'Belum Lunas').reduce((s,t) => s + ((t.total||0)-(t.paidAmount||0)), 0);
   const paidTotal = allKasbon.filter(t => t.status === 'Lunas').reduce((s,t) => s + (t.total||0), 0);
+  const unpaidCnt = allKasbon.filter(t => t.status === 'Belum Lunas').length;
+
   $('#kbTotalUnpaid').textContent = rp(unpaidTotal);
   $('#kbTotalPaid').textContent = rp(paidTotal);
-  $('#kbCountUnpaid').textContent = allKasbon.filter(t => t.status === 'Belum Lunas').length;
+  $('#kbCountUnpaid').textContent = unpaidCnt;
 
-  let list = allKasbon;
-  if (filter === 'unpaid') list = allKasbon.filter(t => t.status === 'Belum Lunas');
-  if (filter === 'paid') list = allKasbon.filter(t => t.status === 'Lunas');
-
+  const list = allKasbon.filter(t => filter === 'all' ? true : (filter === 'unpaid' ? t.status === 'Belum Lunas' : t.status === 'Lunas'));
   if (!list.length) { body.innerHTML = '<tr><td colspan="8" class="empty-row">Tidak ada catatan kasbon pada filter ini</td></tr>'; return; }
   body.innerHTML = list.map(t => {
-    const rem = Math.max(0, (t.total || 0) - (t.paidAmount || 0));
+    const paidAmt = t.paidAmount || 0;
+    const rem = Math.max(0, (t.total || 0) - paidAmt);
     const isUnpaid = t.status === 'Belum Lunas';
     return `<tr>
       <td><b>${esc(t.invoice)}</b></td>
       <td>${fmtDateTime(t.ts)}</td>
       <td><b>${esc(t.customerName || 'Pelanggan')}</b></td>
       <td class="t-right">${rp(t.total)}</td>
-      <td class="t-right">${rp(t.paidAmount || 0)}</td>
-      <td class="t-right"><b style="color:${isUnpaid ? 'var(--danger)' : 'var(--primary-dark)'}">${rp(rem)}</b></td>
+      <td class="t-right">${rp(paidAmt)}</td>
+      <td class="t-right"><b style="color:${isUnpaid ? 'var(--danger)' : 'var(--muted)'}">${rp(rem)}</b></td>
       <td class="t-center"><span class="badge ${isUnpaid ? 'red' : 'green'}">${esc(t.status)}</span></td>
       <td class="t-center">
-        ${isUnpaid ? `<button class="btn sm primary" onclick="openKasbonPayModal('${t.id}')">Bayar</button> ` : ''}
-        <button class="btn sm ghost" onclick="sendKasbonWA('${t.id}')" title="Kirim Pengingat WA">WA</button>
+        ${isUnpaid ? `<button class="btn sm primary" onclick="openKasbonPayModal('${t.id}')">Bayar / Lunasi</button>` : `<button class="btn sm ghost" onclick="viewTrxDetail('${t.id}')">Detail</button>`}
       </td>
     </tr>`;
   }).join('');
 }
 function openKasbonPayModal(trxId) {
-  const t = DB.transactions.find(x => x.id === trxId); if (!t) return;
-  const rem = Math.max(0, (t.total || 0) - (t.paidAmount || 0));
-  $('#kb_trx_id').value = t.id;
+  const tx = DB.transactions.find(t => t.id === trxId); if (!tx) return;
+  const rem = Math.max(0, (tx.total || 0) - (tx.paidAmount || 0));
+  $('#kb_trx_id').value = tx.id;
   $('#kb_rem_display').textContent = rp(rem);
   $('#kb_pay_amount').value = rem;
   openModal('kasbonPayModal');
 }
 function confirmKasbonPayment() {
   const id = $('#kb_trx_id').value;
-  const t = DB.transactions.find(x => x.id === id); if (!t) return;
-  const rem = Math.max(0, (t.total || 0) - (t.paidAmount || 0));
-  const pay = Math.max(0, num($('#kb_pay_amount').value));
+  const tx = DB.transactions.find(t => t.id === id); if (!tx) return;
+  const payAmt = Math.max(0, num($('#kb_pay_amount').value));
   const method = $('#kb_pay_method').value;
-  if (pay <= 0 || pay > rem) { toast('Nominal bayar harus antara Rp 1 s/d ' + rp(rem), 'error'); return; }
-  t.paidAmount = (t.paidAmount || 0) + pay;
-  if (t.paidAmount >= t.total) { t.status = 'Lunas'; t.paidAmount = t.total; }
-  if (method === 'Tunai') {
-    DB.cashFlow.unshift({
-      id: uid(), branchId: t.branchId || DB.activeBranchId, ts: Date.now(), type: 'masuk',
-      category: 'Pelunasan Kasbon', note: `Cicilan/Lunas ${t.invoice} (${t.customerName})`, amount: pay, fromDrawer: true
-    });
-  }
-  saveDB(); closeModal('kasbonPayModal'); renderKasbonTable(); renderCustomersTable(); updateKasbonBadge();
-  toast(t.status === 'Lunas' ? 'Kasbon Lunas!' : 'Cicilan kasbon dicatat!');
-}
-function sendKasbonWA(trxId) {
-  const t = DB.transactions.find(x => x.id === trxId); if (!t) return;
-  const c = (DB.customers || []).find(x => x.id === t.customerId);
-  let phone = ((c && c.phone) || '').replace(/[^0-9]/g, '');
-  if (phone.startsWith('0')) phone = '62' + phone.slice(1);
-  const rem = Math.max(0, (t.total || 0) - (t.paidAmount || 0));
-  const msg = `Halo *${t.customerName}*,\nBerikut rincian tagihan belanja Anda di *${DB.settings.storeName}*:\n\nNo. Nota: ${t.invoice}\nTanggal: ${fmtDateTime(t.ts)}\nTotal Belanja: ${rp(t.total)}\nSudah Dibayar: ${rp(t.paidAmount || 0)}\n*Sisa Tagihan: ${rp(rem)}*\n\nTerima kasih atas kepercayaannya.`;
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+  const rem = Math.max(0, (tx.total || 0) - (tx.paidAmount || 0));
+  if (payAmt <= 0 || payAmt > rem) { toast('Nominal pembayaran harus antara Rp 1 s/d ' + rp(rem), 'error'); return; }
+
+  tx.paidAmount = (tx.paidAmount || 0) + payAmt;
+  if (tx.paidAmount >= tx.total) { tx.status = 'Lunas'; tx.paidAmount = tx.total; }
+
+  const cfItem = {
+    id: uid(), branchId: tx.branchId || DB.activeBranchId, ts: Date.now(), type: 'masuk',
+    category: 'Pelunasan Kasbon', note: `Pelunasan ${tx.invoice} (${tx.customerName || 'Pelanggan'})`,
+    amount: payAmt, fromDrawer: method === 'Tunai', user: session ? session.name : 'Kasir'
+  };
+  DB.cashFlow.unshift(cfItem);
+  saveDB();
+  enqueueSyncEvent('kasbon_payment', { transactionId: tx.id, invoice: tx.invoice, paidAmount: tx.paidAmount, status: tx.status, cashFlow: cfItem });
+
+  closeModal('kasbonPayModal'); renderKasbonTable(); renderCustomersTable(); updateKasbonBadge();
+  toast(tx.status === 'Lunas' ? 'Kasbon telah LUNAS!' : 'Cicilan kasbon dicatat!');
 }
 
 /* ============================================================
@@ -3365,17 +3302,15 @@ function sendKasbonWA(trxId) {
    ============================================================ */
 function openVoucherModal(id) {
   if (id) {
-    const v = (DB.vouchers || []).find(x => x.id === id); if (!v) return;
+    const v = DB.vouchers.find(x => x.id === id); if (!v) return;
     $('#vchModalTitle').textContent = 'Edit Voucher';
     $('#vf_id').value = v.id; $('#vf_code').value = v.code; $('#vf_type').value = v.type;
-    $('#vf_value').value = v.value; $('#vf_quota').value = v.quota;
-    $('#vf_expiry').value = v.expiry || ''; $('#vf_desc').value = v.desc || '';
+    $('#vf_value').value = v.value; $('#vf_quota').value = v.quota; $('#vf_expiry').value = v.expiry || ''; $('#vf_desc').value = v.desc || '';
   } else {
     const nextMonth = new Date(); nextMonth.setMonth(nextMonth.getMonth() + 1);
     $('#vchModalTitle').textContent = 'Buat Voucher Promo';
     $('#vf_id').value = ''; $('#vf_code').value = ''; $('#vf_type').value = 'percent';
-    $('#vf_value').value = 10; $('#vf_quota').value = 50;
-    $('#vf_expiry').value = dateKey(nextMonth); $('#vf_desc').value = '';
+    $('#vf_value').value = 10; $('#vf_quota').value = 50; $('#vf_expiry').value = dateKey(nextMonth); $('#vf_desc').value = '';
   }
   openModal('voucherModal');
 }
@@ -3404,17 +3339,17 @@ function renderVouchersTable() {
   const body = $('#vouchersTableBody'); if (!body) return;
   const list = DB.vouchers || [];
   $('#voucherCount').textContent = `${list.length} voucher`;
-  const today = dateKey(new Date());
   if (!list.length) { body.innerHTML = '<tr><td colspan="7" class="empty-row">Belum ada voucher promo</td></tr>'; return; }
+  const today = dateKey(new Date());
   body.innerHTML = list.map(v => {
     const expired = v.expiry && v.expiry < today;
-    const full = v.used >= v.quota;
-    const statusBadge = expired ? '<span class="badge red">Kedaluwarsa</span>' : (full ? '<span class="badge warn">Habis</span>' : '<span class="badge green">Aktif</span>');
+    const depleted = v.used >= v.quota;
+    const statusBadge = depleted ? '<span class="badge red">Habis</span>' : (expired ? '<span class="badge warn">Kedaluwarsa</span>' : '<span class="badge green">Aktif</span>');
     return `<tr>
-      <td><b style="letter-spacing:.5px">${esc(v.code)}</b></td>
+      <td><b>${esc(v.code)}</b></td>
       <td>${esc(v.desc || '-')}</td>
       <td class="t-right"><b>${v.type === 'percent' ? v.value + '%' : rp(v.value)}</b></td>
-      <td class="t-center">${v.used || 0} / ${v.quota}</td>
+      <td class="t-center">${v.used} / ${v.quota}</td>
       <td class="t-center">${esc(v.expiry || 'Selamanya')}</td>
       <td class="t-center">${statusBadge}</td>
       <td class="t-center"><button class="btn sm ghost" onclick="openVoucherModal('${v.id}')">Edit</button> <button class="btn sm danger-soft" onclick="deleteVoucher('${v.id}')">Hapus</button></td>
@@ -3423,49 +3358,47 @@ function renderVouchersTable() {
 }
 
 /* ============================================================
-   PRODUK, GAMBAR PRODUK OPSIONAL & MANAJEMEN KATEGORI DINAMIS
+   PRODUK, GAMBAR OPSIONAL & MANAJEMEN KATEGORI DINAMIS
    ============================================================ */
-let selectedProdCatFilter = 'ALL';
-let tempProductImage = null;
+let activeProductCatFilter = 'ALL';
+let tempProductImageDataUrl = null;
 
 function getAllCategories() {
-  if (!DB.categories) DB.categories = defaultCategories();
-  const prodCats = branchProducts().map(p => p.category).filter(Boolean);
-  const combined = Array.from(new Set(['Umum', ...DB.categories, ...prodCats]));
-  DB.categories = combined;
-  return combined;
+  const fromDb = Array.isArray(DB.categories) ? DB.categories : [];
+  const fromProds = (DB.products || []).map(p => p.category).filter(Boolean);
+  return Array.from(new Set(['Umum', ...fromDb, ...fromProds]));
 }
 
 function populateProductCategorySelect(selectedCat) {
   const sel = $('#pf_cat_select'); if (!sel) return;
   const cats = getAllCategories();
-  const target = selectedCat && cats.includes(selectedCat) ? selectedCat : cats[0];
+  const target = selectedCat && cats.includes(selectedCat) ? selectedCat : (cats[0] || 'Umum');
   sel.innerHTML = cats.map(c => `<option value="${esc(c)}" ${c === target ? 'selected' : ''}>${esc(c)}</option>`).join('');
+}
+
+function setProductCatFilter(cat) {
+  activeProductCatFilter = cat;
+  renderCategoryFilterBar();
+  renderProductsTable();
 }
 
 function renderCategoryFilterBar() {
   const bar = $('#prodCatFilterBar'); if (!bar) return;
   const cats = getAllCategories();
-  const prods = branchProducts();
-  if (selectedProdCatFilter !== 'ALL' && !cats.includes(selectedProdCatFilter)) {
-    selectedProdCatFilter = 'ALL';
+  if (activeProductCatFilter !== 'ALL' && !cats.includes(activeProductCatFilter)) {
+    activeProductCatFilter = 'ALL';
   }
-  const allChip = `<button type="button" class="cat-chip ${selectedProdCatFilter === 'ALL' ? 'active' : ''}" onclick="setProdCatFilter('ALL')">Semua (${prods.length})</button>`;
-  const catChips = cats.map(c => {
+  const prods = branchProducts();
+  let html = `<button type="button" class="cat-chip ${activeProductCatFilter === 'ALL' ? 'active' : ''}" onclick="setProductCatFilter('ALL')">Semua (${prods.length})</button>`;
+  html += cats.map(c => {
     const cnt = prods.filter(p => (p.category || 'Umum') === c).length;
-    return `<button type="button" class="cat-chip ${selectedProdCatFilter === c ? 'active' : ''}" onclick="setProdCatFilter('${esc(c)}')">${esc(c)} (${cnt})</button>`;
+    return `<button type="button" class="cat-chip ${activeProductCatFilter === c ? 'active' : ''}" onclick="setProductCatFilter('${esc(c)}')">${esc(c)} (${cnt})</button>`;
   }).join('');
-  bar.innerHTML = allChip + catChips;
-}
-
-function setProdCatFilter(cat) {
-  selectedProdCatFilter = cat;
-  renderCategoryFilterBar();
-  renderProductsTable();
+  bar.innerHTML = html;
 }
 
 let reopenProductModalAfterCat = false;
-function openCategoryManagerModal(fromProductModal) {
+function openCategoryManagerModal(fromProductModal = false) {
   reopenProductModalAfterCat = !!fromProductModal;
   resetCategoryForm();
   renderCategoryManagerList();
@@ -3481,10 +3414,11 @@ function resetCategoryForm() {
 }
 
 function editCategoryItem(catName) {
+  if (catName === 'Umum') { toast('Kategori bawaan "Umum" tidak dapat diubah namanya', 'warn'); return; }
   $('#cat_edit_old').value = catName;
   $('#cat_name_input').value = catName;
-  $('#catFormLabel').textContent = 'Ubah Nama Kategori "' + catName + '"';
-  $('#catSaveBtn').textContent = 'Simpan';
+  $('#catFormLabel').textContent = 'Ubah Nama Kategori: ' + catName;
+  $('#catSaveBtn').textContent = 'Simpan Perubahan';
   $('#catCancelEditBtn').classList.remove('hidden');
   $('#cat_name_input').focus();
 }
@@ -3493,90 +3427,88 @@ function saveCategoryItem() {
   const oldName = ($('#cat_edit_old').value || '').trim();
   const newName = ($('#cat_name_input').value || '').trim();
   if (!newName) { toast('Nama kategori tidak boleh kosong', 'error'); return; }
-  const cats = getAllCategories();
 
+  const cats = getAllCategories();
   if (oldName) {
-    if (oldName === 'Umum') { toast('Kategori bawaan "Umum" tidak dapat diubah', 'warn'); return; }
-    if (cats.some(c => c.toLowerCase() === newName.toLowerCase() && c !== oldName)) {
-      toast('Nama kategori sudah digunakan', 'error'); return;
+    if (oldName !== newName && cats.some(c => c.toLowerCase() === newName.toLowerCase())) {
+      toast('Nama kategori "' + newName + '" sudah ada', 'error'); return;
     }
-    const idx = DB.categories.indexOf(oldName);
-    if (idx !== -1) DB.categories[idx] = newName;
-    DB.products.forEach(p => { if (p.category === oldName) p.category = newName; });
-    if (selectedProdCatFilter === oldName) selectedProdCatFilter = newName;
+    DB.categories = cats.map(c => c === oldName ? newName : c);
+    DB.products.forEach(p => { if ((p.category || 'Umum') === oldName) p.category = newName; });
+    if (activeProductCatFilter === oldName) activeProductCatFilter = newName;
     saveDB();
-    toast('Kategori diperbarui menjadi "' + newName + '"');
-    resetCategoryForm();
-    renderCategoryManagerList();
-    renderCategoryFilterBar();
-    renderProductsTable();
-    populateProductCategorySelect(newName);
+    toast(`Kategori "${oldName}" diubah menjadi "${newName}"`);
   } else {
     if (cats.some(c => c.toLowerCase() === newName.toLowerCase())) {
-      toast('Kategori "' + newName + '" sudah ada', 'warn'); return;
+      toast('Kategori "' + newName + '" sudah tersedia', 'warn'); return;
     }
-    DB.categories.push(newName);
+    DB.categories = [...cats, newName];
     saveDB();
-    toast('Kategori "' + newName + '" ditambahkan');
-    resetCategoryForm();
-    renderCategoryManagerList();
-    renderCategoryFilterBar();
-    if (reopenProductModalAfterCat) {
-      populateProductCategorySelect(newName);
-    }
+    toast(`Kategori "${newName}" ditambahkan`);
   }
+
+  resetCategoryForm();
+  renderCategoryManagerList();
+  renderCategoryFilterBar();
+  renderProductsTable();
+  populateProductCategorySelect(newName);
 }
 
 function deleteCategoryItem(catName) {
   if (catName === 'Umum') { toast('Kategori default "Umum" tidak bisa dihapus', 'warn'); return; }
-  DB.categories = DB.categories.filter(c => c !== catName);
-  DB.products.forEach(p => { if (p.category === catName) p.category = 'Umum'; });
-  if (selectedProdCatFilter === catName) selectedProdCatFilter = 'ALL';
+  DB.categories = getAllCategories().filter(c => c !== catName);
+  let movedCount = 0;
+  DB.products.forEach(p => {
+    if ((p.category || 'Umum') === catName) { p.category = 'Umum'; movedCount++; }
+  });
+  if (activeProductCatFilter === catName) activeProductCatFilter = 'ALL';
   saveDB();
   renderCategoryManagerList();
   renderCategoryFilterBar();
   renderProductsTable();
   populateProductCategorySelect('Umum');
-  toast('Kategori "' + catName + '" dihapus (produk dipindah ke Umum)', 'warn');
+  toast(`Kategori "${catName}" dihapus` + (movedCount ? ` (${movedCount} produk dipindah ke Umum)` : ''), 'warn');
 }
 
 function renderCategoryManagerList() {
-  const listEl = $('#categoryManagerList'); if (!listEl) return;
+  const wrap = $('#categoryManagerList'); if (!wrap) return;
   const cats = getAllCategories();
-  const prods = branchProducts();
-  listEl.innerHTML = cats.map(c => {
-    const count = prods.filter(p => (p.category || 'Umum') === c).length;
+  wrap.innerHTML = cats.map(c => {
+    const countAll = (DB.products || []).filter(p => (p.category || 'Umum') === c).length;
     const isDefault = c === 'Umum';
     return `
       <div class="cat-list-item">
         <div>
-          <b>${esc(c)} ${isDefault ? '<span class="badge gray" style="margin-left:4px">Default</span>' : ''}</b>
-          <small>${count} produk di cabang ini</small>
+          <b>${esc(c)}</b>
+          <small>${countAll} produk terdaftar${isDefault ? ' · Kategori Bawaan' : ''}</small>
         </div>
         <div style="display:flex;gap:6px">
-          ${!isDefault ? `<button type="button" class="btn sm ghost" onclick="editCategoryItem('${esc(c)}')">Ubah</button>` : ''}
-          ${!isDefault ? `<button type="button" class="btn sm danger-soft" onclick="deleteCategoryItem('${esc(c)}')">Hapus</button>` : ''}
+          ${isDefault ? '<span class="badge gray">Default</span>' : `
+            <button type="button" class="btn sm ghost" onclick="editCategoryItem('${esc(c)}')">Edit</button>
+            <button type="button" class="btn sm danger-soft" onclick="deleteCategoryItem('${esc(c)}')">Hapus</button>
+          `}
         </div>
       </div>`;
   }).join('');
 }
 
-function renderProductImagePreview() {
-  const imgEl = $('#pf_img_preview');
-  const phEl = $('#pf_img_placeholder');
-  const remBtn = $('#pf_img_remove');
-  const safeUrl = safeImgSrc(tempProductImage);
-  if (!imgEl || !phEl) return;
-  if (safeUrl) {
-    imgEl.src = safeUrl;
-    imgEl.classList.remove('hidden');
-    phEl.classList.add('hidden');
-    if (remBtn) remBtn.classList.remove('hidden');
+/* GAMBAR PRODUK OPSIONAL */
+function updateProductImagePreviewUI(dataUrl) {
+  tempProductImageDataUrl = dataUrl || null;
+  const img = $('#pf_img_preview');
+  const ph = $('#pf_img_placeholder');
+  const rmBtn = $('#pf_img_remove');
+  if (!img || !ph || !rmBtn) return;
+  if (tempProductImageDataUrl) {
+    img.src = tempProductImageDataUrl;
+    img.classList.remove('hidden');
+    ph.classList.add('hidden');
+    rmBtn.classList.remove('hidden');
   } else {
-    imgEl.src = '';
-    imgEl.classList.add('hidden');
-    phEl.classList.remove('hidden');
-    if (remBtn) remBtn.classList.add('hidden');
+    img.src = '';
+    img.classList.add('hidden');
+    ph.classList.remove('hidden');
+    rmBtn.classList.add('hidden');
   }
 }
 
@@ -3587,20 +3519,21 @@ function handleProductImageUpload(e) {
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const MAX_SIZE = 280;
+      const MAX_DIM = 360;
       let w = img.width, h = img.height;
-      if (w > MAX_SIZE || h > MAX_SIZE) {
-        if (w >= h) { h = Math.round(h * MAX_SIZE / w); w = MAX_SIZE; }
-        else { w = Math.round(w * MAX_SIZE / h); h = MAX_SIZE; }
+      if (w > MAX_DIM || h > MAX_DIM) {
+        if (w > h) { h = Math.round(h * MAX_DIM / w); w = MAX_DIM; }
+        else { w = Math.round(w * MAX_DIM / h); h = MAX_DIM; }
       }
       const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
-      tempProductImage = canvas.toDataURL('image/jpeg', 0.78);
-      renderProductImagePreview();
+      const compressed = canvas.toDataURL('image/jpeg', 0.78);
+      updateProductImagePreviewUI(compressed);
       toast('Gambar produk siap disimpan');
     };
     img.src = ev.target.result;
@@ -3610,164 +3543,139 @@ function handleProductImageUpload(e) {
 }
 
 function removeProductImage() {
-  tempProductImage = null;
-  renderProductImagePreview();
+  updateProductImagePreviewUI(null);
   toast('Gambar produk dihapus', 'warn');
 }
 
 function openProductModal(id) {
-  if (!id) {
-    const lic = getLicenseInfo();
-    if (!lic.isPro && (DB.products || []).length >= TRIAL_LIMITS.maxProducts) {
-      promptUpgrade(`Batas maksimal ${TRIAL_LIMITS.maxProducts} produk pada Trial Version telah tercapai. Upgrade ke Full Version (PRO) untuk menambah produk tanpa batas.`);
-      return;
-    }
-  }
-
   if (id) {
-    const p = branchProducts().find(x=>x.id===id); if (!p) return;
-    $('#productModalTitle').textContent='Edit Produk'; $('#pf_id').value=p.id; $('#pf_sku').value=p.sku||'';
+    const p = DB.products.find(x => x.id === id); if (!p) return;
+    $('#productModalTitle').textContent = 'Edit Produk'; $('#pf_id').value = p.id;
+    $('#pf_sku').value = p.sku || ''; $('#pf_name').value = p.name || '';
     populateProductCategorySelect(p.category || 'Umum');
-    $('#pf_name').value=p.name||''; $('#pf_cost').value=p.cost||0; $('#pf_price').value=p.price||0; $('#pf_stock').value=p.stock||0;
-    tempProductImage = p.image || null;
+    $('#pf_cost').value = p.cost || 0; $('#pf_price').value = p.price || 0; $('#pf_stock').value = p.stock || 0;
+    updateProductImagePreviewUI(safeImgSrc(p.image));
   } else {
-    $('#productModalTitle').textContent='Tambah Produk'; $('#pf_id').value='';
-    $('#pf_sku').value='PRD'+String(branchProducts().length+1).padStart(3,'0');
-    populateProductCategorySelect(selectedProdCatFilter !== 'ALL' ? selectedProdCatFilter : 'Umum');
-    $('#pf_name').value=''; $('#pf_cost').value=''; $('#pf_price').value=''; $('#pf_stock').value=0;
-    tempProductImage = null;
+    $('#productModalTitle').textContent = 'Tambah Produk'; $('#pf_id').value = '';
+    $('#pf_sku').value = 'PRD' + String(branchProducts().length + 1).padStart(3, '0');
+    $('#pf_name').value = '';
+    populateProductCategorySelect(activeProductCatFilter !== 'ALL' ? activeProductCatFilter : 'Umum');
+    $('#pf_cost').value = 0; $('#pf_price').value = 0; $('#pf_stock').value = 0;
+    updateProductImagePreviewUI(null);
   }
-  renderProductImagePreview();
   openModal('productModal');
 }
 function saveProduct() {
-  const id=$('#pf_id').value, sku=($('#pf_sku').value||'').trim()||('PRD'+Date.now().toString().slice(-4)), name=($('#pf_name').value||'').trim();
+  const id = $('#pf_id').value, sku = ($('#pf_sku').value || '').trim();
   const category = ($('#pf_cat_select').value || 'Umum').trim();
-  const cost=Math.max(0,num($('#pf_cost').value)), price=Math.max(0,num($('#pf_price').value)), stock=Math.max(0,Math.floor(num($('#pf_stock').value)));
-  if (!name) { toast('Nama barang wajib diisi','error'); return; }
-  if (!DB.categories.includes(category)) DB.categories.push(category);
-
+  const name = ($('#pf_name').value || '').trim(), cost = Math.max(0, num($('#pf_cost').value));
+  const price = Math.max(0, num($('#pf_price').value)), stock = Math.max(0, Math.floor(num($('#pf_stock').value)));
+  const image = tempProductImageDataUrl || null;
+  if (!name) { toast('Nama barang wajib diisi', 'error'); return; }
+  if (price <= 0) { toast('Harga jual harus lebih dari 0', 'error'); return; }
   if (id) {
-    const p=branchProducts().find(x=>x.id===id);
-    if (p) Object.assign(p,{sku,name,category,cost,price,stock,image:tempProductImage || null});
+    const p = DB.products.find(x => x.id === id);
+    if (p) Object.assign(p, { sku, category, name, cost, price, stock, image });
     toast('Produk diperbarui');
   } else {
-    const lic = getLicenseInfo();
-    if (!lic.isPro && (DB.products || []).length >= TRIAL_LIMITS.maxProducts) {
-      closeModal('productModal');
-      promptUpgrade(`Batas maksimal ${TRIAL_LIMITS.maxProducts} produk pada Trial Version telah tercapai.`);
-      return;
-    }
-    const newProd = {id:uid(),branchId:DB.activeBranchId,sku,name,category,cost,price,stock,image:tempProductImage || null};
-    DB.products.unshift(newProd);
-    enqueueSyncEvent('product_add', newProd);
+    DB.products.unshift({ id: uid(), branchId: DB.activeBranchId, sku: sku || ('PRD'+Date.now().toString().slice(-4)), category, name, cost, price, stock, image });
     toast('Produk ditambahkan');
   }
-  saveDB(); updateLicenseUI(); closeModal('productModal'); renderCategoryFilterBar(); renderProductsTable();
+  saveDB();
+  enqueueSyncEvent('product_upsert', { branchId: DB.activeBranchId, sku, category, name, cost, price, stock });
+  closeModal('productModal');
+  renderCategoryFilterBar();
+  renderProductsTable();
 }
 function deleteProduct(id) {
-  DB.products=DB.products.filter(p=>p.id!==id);
-  saveDB(); updateLicenseUI(); renderCategoryFilterBar(); renderProductsTable();
-  toast('Produk dihapus','warn');
+  DB.products = DB.products.filter(p => p.id !== id);
+  saveDB(); renderCategoryFilterBar(); renderProductsTable(); toast('Produk dihapus', 'warn');
 }
 function renderProductsTable() {
-  const body=$('#productsTableBody'); if (!body) return;
-  const q=($('#prodSearch')?$('#prodSearch').value:'').trim().toLowerCase();
-  const list=branchProducts().filter(p => {
-    const matchCat = selectedProdCatFilter === 'ALL' || (p.category || 'Umum') === selectedProdCatFilter;
+  const body = $('#productsTableBody'); if (!body) return;
+  const q = ($('#prodSearch') ? $('#prodSearch').value : '').trim().toLowerCase();
+  const list = branchProducts().filter(p => {
     const matchQ = !q || (p.name||'').toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q);
-    return matchCat && matchQ;
+    const matchCat = activeProductCatFilter === 'ALL' || (p.category || 'Umum') === activeProductCatFilter;
+    return matchQ && matchCat;
   });
-  $('#prodCount').textContent=`${list.length} produk`;
-  if (!list.length) { body.innerHTML='<tr><td colspan="7" class="empty-row">Tidak ada produk pada kategori/pencarian ini</td></tr>'; return; }
-  body.innerHTML=list.map(p=>{
-    const sb=p.stock===0?'<span class="badge red">Habis (0)</span>':(p.stock<=5?`<span class="badge warn">${p.stock}</span>`:`<span class="badge green">${p.stock}</span>`);
+  $('#prodCount').textContent = `${list.length} dari ${branchProducts().length} produk`;
+  if (!list.length) { body.innerHTML = '<tr><td colspan="7" class="empty-row">Belum ada produk pada filter ini</td></tr>'; return; }
+  body.innerHTML = list.map(p => {
+    const sb = p.stock === 0 ? `<span class="badge red">0</span>` : (p.stock <= 5 ? `<span class="badge warn">${p.stock}</span>` : `<span class="badge green">${p.stock}</span>`);
     const imgSrc = safeImgSrc(p.image);
     return `<tr>
-      <td><b>${esc(p.sku)}</b></td>
+      <td><b>${esc(p.sku || '-')}</b></td>
       <td>
         <div class="tbl-prod-cell">
           ${imgSrc ? `<img class="tbl-prod-img" src="${esc(imgSrc)}" alt="">` : ''}
           <span>${esc(p.name)}</span>
         </div>
       </td>
-      <td><span class="badge gray">${esc(p.category||'Umum')}</span></td>
+      <td><span class="badge gray">${esc(p.category || 'Umum')}</span></td>
       <td class="t-right">${rp(p.cost)}</td>
       <td class="t-right"><b>${rp(p.price)}</b></td>
       <td class="t-center">${sb}</td>
-      <td class="t-center"><button class="btn sm ghost" onclick="openProductModal('${p.id}')">Edit</button> <button class="btn sm danger-soft" onclick="deleteProduct('${p.id}')">Hapus</button></td>
-    </tr>`;
+      <td class="t-center"><button class="btn sm ghost" onclick="openProductModal('${p.id}')">Edit</button> <button class="btn sm danger-soft" onclick="deleteProduct('${p.id}')">Hapus</button></td></tr>`;
   }).join('');
 }
 
 /* ============================================================
-   IMPORT PRODUK & KATEGORI DARI EXCEL (.XLSX / .XLS / .CSV)
+   IMPORT PRODUK & KATEGORI DARI EXCEL (.xlsx / .xls / .csv)
    ============================================================ */
-let parsedExcelProducts = [];
+let excelParsedRows = [];
 
 function openImportExcelModal() {
-  if (!getLicenseInfo().isPro) {
-    promptUpgrade('Fitur Import Produk & Kategori Massal dari Excel hanya tersedia pada Full Version (PRO).');
-    return;
-  }
-  parsedExcelProducts = [];
+  excelParsedRows = [];
   $('#excelFileInput').value = '';
   $('#excelDropTitle').textContent = 'Klik untuk memilih file Excel atau tarik file ke sini';
   $('#excelPreviewSummary').classList.add('hidden');
   $('#excelPreviewWrap').classList.add('hidden');
+  $('#excelPreviewBody').innerHTML = '';
   $('#excelImportConfirmBtn').disabled = true;
   openModal('importExcelModal');
-
-  const dz = $('#excelDropzone');
-  if (dz && !dz._bound) {
-    dz._bound = true;
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
-    dz.addEventListener('drop', e => {
-      e.preventDefault(); dz.classList.remove('drag');
-      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (file) processExcelFile(file);
-    });
-  }
 }
 
 function downloadExcelTemplate() {
-  const sampleRows = [
-    { 'SKU': 'PRD101', 'Nama Barang': 'Kopi Susu Gula Aren 250ml', 'Kategori': 'Minuman', 'Harga Modal': 8000, 'Harga Jual': 12000, 'Stok': 30, 'Gambar': '' },
-    { 'SKU': 'PRD102', 'Nama Barang': 'Buku Tulis Sinar Dunia 38 Lbr', 'Kategori': 'ATK', 'Harga Modal': 3000, 'Harga Jual': 4500, 'Stok': 50, 'Gambar': '' },
-    { 'SKU': 'PRD103', 'Nama Barang': 'Kaos Polos Cotton Combed 30s', 'Kategori': 'Pakaian', 'Harga Modal': 35000, 'Harga Jual': 55000, 'Stok': 15, 'Gambar': '' }
+  const sampleData = [
+    { 'SKU': 'MKN101', 'Nama Barang': 'Nasi Goreng Spesial', 'Kategori': 'Makanan', 'Harga Modal': 12000, 'Harga Jual': 18000, 'Stok': 25, 'Gambar': '' },
+    { 'SKU': 'MNM101', 'Nama Barang': 'Es Kopi Susu Gula Aren', 'Kategori': 'Minuman', 'Harga Modal': 8000, 'Harga Jual': 15000, 'Stok': 40, 'Gambar': '' },
+    { 'SKU': 'ELK101', 'Nama Barang': 'Kabel Data Type-C Fast Charging', 'Kategori': 'Elektronik', 'Harga Modal': 15000, 'Harga Jual': 28000, 'Stok': 15, 'Gambar': '' }
   ];
-
   if (typeof XLSX !== 'undefined') {
-    const ws = XLSX.utils.json_to_sheet(sampleRows);
-    ws['!cols'] = [{ wch: 14 }, { wch: 30 }, { wch: 16 }, { wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 24 }];
+    const ws = XLSX.utils.json_to_sheet(sampleData);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Template_Produk');
     XLSX.writeFile(wb, 'Template_Import_Produk_KasirPintar.xlsx');
     toast('Template Excel (.xlsx) berhasil diunduh');
   } else {
-    const csv = 'SKU,Nama Barang,Kategori,Harga Modal,Harga Jual,Stok,Gambar\n' +
-      sampleRows.map(r => `${r.SKU},"${r['Nama Barang']}",${r.Kategori},${r['Harga Modal']},${r['Harga Jual']},${r.Stok},""`).join('\n');
+    const csv = 'SKU,Nama Barang,Kategori,Harga Modal,Harga Jual,Stok,Gambar\nMKN101,Nasi Goreng Spesial,Makanan,12000,18000,25,\nMNM101,Es Kopi Susu Gula Aren,Minuman,8000,15000,40,\n';
     downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), 'Template_Import_Produk.csv');
     toast('Template CSV berhasil diunduh');
   }
 }
 
+function parseExcelNumber(val) {
+  if (typeof val === 'number') return isNaN(val) ? 0 : val;
+  const cleaned = String(val == null ? '' : val).replace(/[^0-9.-]/g, '');
+  const n = parseFloat(cleaned);
+  return isNaN(n) ? 0 : n;
+}
+
+function pickColumnValue(rowObj, aliases) {
+  const keys = Object.keys(rowObj);
+  for (const alias of aliases) {
+    const foundKey = keys.find(k => k.trim().toLowerCase() === alias.toLowerCase());
+    if (foundKey !== undefined && rowObj[foundKey] !== '') return rowObj[foundKey];
+  }
+  return '';
+}
+
 function handleExcelFileSelect(e) {
   const file = e.target.files && e.target.files[0];
-  if (file) processExcelFile(file);
-}
-
-function parseCleanNumber(val) {
-  if (typeof val === 'number') return Math.max(0, Math.round(val));
-  const cleaned = String(val || '').replace(/[^0-9.-]/g, '');
-  const n = parseFloat(cleaned);
-  return isNaN(n) ? 0 : Math.max(0, Math.round(n));
-}
-
-function processExcelFile(file) {
+  if (!file) return;
   if (typeof XLSX === 'undefined') {
-    toast('Library Excel belum termuat, pastikan koneksi internet aktif', 'error');
+    toast('Library pembaca Excel belum termuat, pastikan koneksi internet aktif', 'error');
     return;
   }
   $('#excelDropTitle').textContent = 'File dipilih: ' + file.name;
@@ -3777,184 +3685,210 @@ function processExcelFile(file) {
       const data = new Uint8Array(ev.target.result);
       const wb = XLSX.read(data, { type: 'array' });
       const firstSheet = wb.Sheets[wb.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
-
-      if (!rows.length) {
-        toast('File Excel kosong atau tidak memiliki baris data', 'error');
+      const rawRows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+      if (!rawRows.length) {
+        toast('File Excel kosong atau tidak memiliki baris data', 'warn');
         return;
       }
 
       const existingProds = branchProducts();
       const existingCats = getAllCategories().map(c => c.toLowerCase());
-      const newCategoriesSet = new Set();
+      const newCatsSet = new Set();
+      let newCount = 0, updateCount = 0;
 
-      parsedExcelProducts = rows.map((row, idx) => {
-        const norm = {};
-        Object.keys(row).forEach(k => { norm[k.trim().toLowerCase()] = row[k]; });
+      excelParsedRows = rawRows.map((r, idx) => {
+        const sku = String(pickColumnValue(r, ['SKU', 'Kode', 'Kode Barang', 'Barcode', 'Kode / SKU']) || '').trim();
+        const name = String(pickColumnValue(r, ['Nama Barang', 'Nama Produk', 'Nama', 'Produk', 'Item']) || '').trim();
+        const category = String(pickColumnValue(r, ['Kategori', 'Category', 'Jenis', 'Grup']) || 'Umum').trim() || 'Umum';
+        const cost = Math.max(0, Math.round(parseExcelNumber(pickColumnValue(r, ['Harga Modal', 'Modal', 'Harga Beli', 'HPP', 'Cost']))));
+        const price = Math.max(0, Math.round(parseExcelNumber(pickColumnValue(r, ['Harga Jual', 'Harga', 'Jual', 'Price']))));
+        const stock = Math.max(0, Math.floor(parseExcelNumber(pickColumnValue(r, ['Stok', 'Stock', 'Qty', 'Jumlah']))));
+        const imageRaw = String(pickColumnValue(r, ['Gambar', 'Image', 'Foto', 'URL Gambar']) || '').trim();
+        const image = safeImgSrc(imageRaw) || null;
 
-        const name = String(norm['nama barang'] || norm['nama produk'] || norm['nama'] || norm['name'] || norm['produk'] || '').trim();
-        let sku = String(norm['sku'] || norm['kode'] || norm['kode / sku'] || norm['barcode'] || '').trim();
-        if (!sku) sku = 'IMP' + String(existingProds.length + idx + 1).padStart(3, '0');
-
-        let category = String(norm['kategori'] || norm['category'] || norm['jenis'] || 'Umum').trim();
-        if (!category) category = 'Umum';
-
-        const cost = parseCleanNumber(norm['harga modal'] || norm['modal'] || norm['harga beli'] || norm['cost']);
-        const price = parseCleanNumber(norm['harga jual'] || norm['harga'] || norm['jual'] || norm['price']);
-        const stock = parseCleanNumber(norm['stok'] || norm['stock'] || norm['qty'] || norm['jumlah']);
-        const rawImg = String(norm['gambar'] || norm['foto'] || norm['image'] || '').trim();
-        const image = safeImgSrc(rawImg) || null;
+        if (!name) return null;
 
         if (!existingCats.includes(category.toLowerCase())) {
-          newCategoriesSet.add(category);
+          newCatsSet.add(category);
         }
 
-        const isUpdate = existingProds.some(p => (p.sku || '').toLowerCase() === sku.toLowerCase());
-        return { sku, name, category, cost, price, stock, image, isUpdate, valid: !!name };
-      }).filter(item => item.valid);
+        const matchedProd = existingProds.find(p =>
+          (sku && (p.sku || '').toLowerCase() === sku.toLowerCase()) ||
+          (p.name || '').toLowerCase() === name.toLowerCase()
+        );
+        if (matchedProd) updateCount++; else newCount++;
 
-      if (!parsedExcelProducts.length) {
-        toast('Kolom "Nama Barang" tidak ditemukan atau semua baris kosong', 'error');
+        return {
+          sku: sku || ('IMP' + String(existingProds.length + idx + 1).padStart(3, '0')),
+          name, category, cost, price, stock, image,
+          isUpdate: !!matchedProd,
+          targetId: matchedProd ? matchedProd.id : null
+        };
+      }).filter(Boolean);
+
+      if (!excelParsedRows.length) {
+        toast('Tidak ditemukan baris produk valid. Pastikan ada kolom "Nama Barang".', 'error');
         return;
       }
 
       const sumEl = $('#excelPreviewSummary');
       sumEl.classList.remove('hidden');
       sumEl.innerHTML = `
-        <span class="badge green">${parsedExcelProducts.length} Produk Siap Import</span>
-        ${newCategoriesSet.size > 0 ? `<span class="badge blue">+${newCategoriesSet.size} Kategori Baru (${Array.from(newCategoriesSet).map(esc).join(', ')})</span>` : ''}
+        <span class="badge green">${newCount} Produk Baru</span>
+        <span class="badge blue">${updateCount} Produk Diperbarui</span>
+        <span class="badge purple">${newCatsSet.size} Kategori Baru</span>
+        <span style="font-size:12px;color:var(--muted)">Total ${excelParsedRows.length} baris siap diimpor</span>
       `;
 
       $('#excelPreviewWrap').classList.remove('hidden');
-      $('#excelPreviewBody').innerHTML = parsedExcelProducts.slice(0, 100).map(it => `
+      $('#excelPreviewBody').innerHTML = excelParsedRows.map(row => `
         <tr>
-          <td><b>${esc(it.sku)}</b></td>
-          <td>${esc(it.name)}</td>
-          <td><span class="badge gray">${esc(it.category)}</span></td>
-          <td class="t-right">${rp(it.cost)}</td>
-          <td class="t-right"><b>${rp(it.price)}</b></td>
-          <td class="t-center">${it.stock}</td>
-          <td class="t-center">${it.isUpdate ? '<span class="badge warn">Update SKU</span>' : '<span class="badge green">Baru</span>'}</td>
+          <td><b>${esc(row.sku)}</b></td>
+          <td>${esc(row.name)}</td>
+          <td><span class="badge gray">${esc(row.category)}</span></td>
+          <td class="t-right">${rp(row.cost)}</td>
+          <td class="t-right"><b>${rp(row.price)}</b></td>
+          <td class="t-center">${row.stock}</td>
+          <td class="t-center">${row.isUpdate ? '<span class="badge blue">Update</span>' : '<span class="badge green">Baru</span>'}</td>
         </tr>
       `).join('');
 
       $('#excelImportConfirmBtn').disabled = false;
+      $('#excelImportConfirmBtn').textContent = `Import ${excelParsedRows.length} Produk`;
     } catch (err) {
       console.error(err);
-      toast('Gagal membaca file Excel. Pastikan format file benar.', 'error');
+      toast('Gagal membaca file Excel. Pastikan format file valid.', 'error');
     }
   };
   reader.readAsArrayBuffer(file);
 }
 
 function confirmImportExcel() {
-  if (!parsedExcelProducts.length) return;
-  let added = 0, updated = 0;
+  if (!excelParsedRows.length) return;
+  const currentCats = getAllCategories();
+  const catMapLower = new Map(currentCats.map(c => [c.toLowerCase(), c]));
 
-  parsedExcelProducts.forEach(item => {
-    if (!DB.categories.some(c => c.toLowerCase() === item.category.toLowerCase())) {
-      DB.categories.push(item.category);
+  excelParsedRows.forEach(row => {
+    const catLower = row.category.toLowerCase();
+    let finalCat = catMapLower.get(catLower);
+    if (!finalCat) {
+      finalCat = row.category;
+      catMapLower.set(catLower, finalCat);
+      DB.categories.push(finalCat);
     }
-    const existing = DB.products.find(p => (p.branchId || 'br_main') === DB.activeBranchId && (p.sku || '').toLowerCase() === item.sku.toLowerCase());
-    if (existing) {
-      existing.name = item.name;
-      existing.category = item.category;
-      existing.cost = item.cost;
-      existing.price = item.price;
-      existing.stock = item.stock;
-      if (item.image) existing.image = item.image;
-      updated++;
+
+    if (row.isUpdate && row.targetId) {
+      const existing = DB.products.find(p => p.id === row.targetId);
+      if (existing) {
+        existing.sku = row.sku || existing.sku;
+        existing.name = row.name;
+        existing.category = finalCat;
+        if (row.cost > 0) existing.cost = row.cost;
+        if (row.price > 0) existing.price = row.price;
+        existing.stock = row.stock;
+        if (row.image) existing.image = row.image;
+      }
     } else {
       DB.products.unshift({
         id: uid(),
         branchId: DB.activeBranchId,
-        sku: item.sku,
-        name: item.name,
-        category: item.category,
-        cost: item.cost,
-        price: item.price,
-        stock: item.stock,
-        image: item.image || null
+        sku: row.sku,
+        category: finalCat,
+        name: row.name,
+        cost: row.cost,
+        price: row.price,
+        stock: row.stock,
+        image: row.image
       });
-      added++;
     }
   });
 
   saveDB();
-  updateLicenseUI();
   closeModal('importExcelModal');
   renderCategoryFilterBar();
   renderProductsTable();
-  toast(`Import selesai: ${added} produk baru, ${updated} diperbarui!`);
+  toast(`Berhasil mengimpor ${excelParsedRows.length} produk & kategori dari Excel!`);
+  excelParsedRows = [];
 }
 
 /* ============================================================
-   STOCK OPNAME
+   STOCK OPNAME (AUDIT STOK FISIK)
    ============================================================ */
 function renderOpnameView() {
   const body = $('#opnameTableBody'); if (!body) return;
   const prods = branchProducts();
   if (!prods.length) { body.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada produk di cabang ini</td></tr>'; return; }
   body.innerHTML = prods.map(p => `
-    <tr data-pid="${p.id}" data-sys="${p.stock}" data-cost="${p.cost}">
-      <td><b>${esc(p.sku)}</b></td>
+    <tr data-pid="${p.id}" data-sys="${p.stock}" data-cost="${p.cost || 0}">
+      <td><b>${esc(p.sku || '-')}</b></td>
       <td>${esc(p.name)}</td>
       <td class="t-center"><b>${p.stock}</b></td>
-      <td class="t-center"><input type="number" class="input opname-phys" min="0" value="${p.stock}" style="width:90px;padding:6px;text-align:center" oninput="updateOpnameRow(this)"></td>
-      <td class="t-center opname-diff"><span class="badge gray">0</span></td>
-      <td class="t-right opname-val">Rp 0</td>
+      <td class="t-center"><input type="number" class="input op-phys" min="0" value="${p.stock}" style="width:95px;padding:5px 8px;text-align:center;font-weight:700" oninput="recalcOpnameRow(this)"></td>
+      <td class="t-center op-diff"><span class="badge gray">0</span></td>
+      <td class="t-right op-val">Rp 0</td>
     </tr>`).join('');
-
-  const hBody = $('#opnameHistBody');
-  const hList = (DB.opnames || []).filter(o => (o.branchId || 'br_main') === DB.activeBranchId);
-  $('#opnameHistCount').textContent = `${hList.length} audit`;
-  if (!hList.length) hBody.innerHTML = '<tr><td colspan="5" class="empty-row">Belum ada riwayat stock opname</td></tr>';
-  else hBody.innerHTML = hList.map(o => `<tr>
-    <td>${fmtDateTime(o.ts)}</td>
-    <td>${esc(o.user)}</td>
-    <td>${esc(o.note || '-')}</td>
-    <td class="t-center">${o.diffCount} item</td>
-    <td class="t-right"><b style="color:${o.diffValue < 0 ? 'var(--danger)' : 'var(--primary-dark)'}">${o.diffValue > 0 ? '+' : ''}${rp(o.diffValue)}</b></td>
-  </tr>`).join('');
+  renderOpnameHistory();
 }
-function updateOpnameRow(inp) {
-  const tr = inp.closest('tr');
-  const sys = num(tr.dataset.sys), cost = num(tr.dataset.cost), phys = Math.max(0, Math.floor(num(inp.value)));
+function recalcOpnameRow(inp) {
+  const tr = inp.closest('tr'); if (!tr) return;
+  const sys = num(tr.dataset.sys), cost = num(tr.dataset.cost);
+  const phys = Math.max(0, Math.floor(num(inp.value)));
   const diff = phys - sys;
   const val = diff * cost;
-  const diffCell = $('.opname-diff', tr), valCell = $('.opname-val', tr);
+  const diffCell = $('.op-diff', tr), valCell = $('.op-val', tr);
   if (diff === 0) diffCell.innerHTML = '<span class="badge gray">0</span>';
   else if (diff > 0) diffCell.innerHTML = `<span class="badge green">+${diff}</span>`;
   else diffCell.innerHTML = `<span class="badge red">${diff}</span>`;
-  valCell.textContent = (val > 0 ? '+' : '') + rp(val);
+  valCell.textContent = (val < 0 ? '- ' : '') + rp(Math.abs(val));
 }
 function saveStockOpname() {
   const rows = $$('#opnameTableBody tr[data-pid]');
-  let diffCount = 0, diffValue = 0;
+  if (!rows.length) return;
+  let adjustedCount = 0, totalDiffValue = 0;
+  const details = [];
   rows.forEach(tr => {
     const pid = tr.dataset.pid;
-    const p = branchProducts().find(x => x.id === pid); if (!p) return;
-    const phys = Math.max(0, Math.floor(num($('.opname-phys', tr).value)));
+    const p = DB.products.find(x => x.id === pid); if (!p) return;
+    const phys = Math.max(0, Math.floor(num($('.op-phys', tr).value)));
     const diff = phys - p.stock;
     if (diff !== 0) {
-      diffCount++;
-      diffValue += diff * (p.cost || 0);
+      adjustedCount++;
+      totalDiffValue += diff * (p.cost || 0);
+      details.push({ name: p.name, sys: p.stock, phys, diff });
       p.stock = phys;
     }
   });
-  if (diffCount === 0) { toast('Tidak ada selisih stok yang berubah', 'warn'); return; }
-  DB.opnames.unshift({
+  if (!adjustedCount) { toast('Tidak ada selisih stok yang perlu disesuaikan', 'warn'); return; }
+  const note = ($('#opnameNote').value || '').trim() || 'Stock Opname Rutin';
+  const opRecord = {
     id: uid(), branchId: DB.activeBranchId, ts: Date.now(),
-    user: session ? session.name : 'Owner',
-    note: ($('#opnameNote').value || '').trim(),
-    diffCount, diffValue: Math.round(diffValue)
-  });
+    user: session ? session.name : 'Owner', note,
+    adjustedCount, totalDiffValue, details
+  };
+  DB.opnames.unshift(opRecord);
+  saveDB();
+  enqueueSyncEvent('stock_opname', opRecord);
+
   $('#opnameNote').value = '';
-  saveDB(); renderOpnameView(); toast(`Stock opname disimpan (${diffCount} produk disesuaikan)`);
+  renderOpnameView();
+  toast(`Stock opname disimpan! ${adjustedCount} produk disesuaikan.`);
+}
+function renderOpnameHistory() {
+  const body = $('#opnameHistBody'); if (!body) return;
+  const list = (DB.opnames || []).filter(o => (o.branchId || 'br_main') === DB.activeBranchId);
+  $('#opnameHistCount').textContent = `${list.length} audit`;
+  if (!list.length) { body.innerHTML = '<tr><td colspan="5" class="empty-row">Belum ada riwayat stock opname</td></tr>'; return; }
+  body.innerHTML = list.map(o => `<tr>
+    <td>${fmtDateTime(o.ts)}</td>
+    <td>${esc(o.user)}</td>
+    <td>${esc(o.note)}</td>
+    <td class="t-center"><span class="badge blue">${o.adjustedCount} item</span></td>
+    <td class="t-right"><b style="color:${o.totalDiffValue < 0 ? 'var(--danger)' : 'var(--primary-dark)'}">${o.totalDiffValue < 0 ? '- ' : ''}${rp(Math.abs(o.totalDiffValue))}</b></td>
+  </tr>`).join('');
 }
 
 /* ============================================================
-   SUPPLIER & KULAKAN
+   PEMBELIAN SUPPLIER & KEUANGAN
    ============================================================ */
 let kulakanCart = [];
 function openSupplierModal(id) {
@@ -3971,29 +3905,28 @@ function saveSupplier() {
 }
 function deleteSupplier(id) { DB.suppliers=DB.suppliers.filter(s=>s.id!==id); saveDB(); renderPurchasesView(); toast('Supplier dihapus','warn'); }
 function renderPurchasesView() {
-  const supBody=$('#suppliersTableBody'); $('#supplierCount').textContent=`${DB.suppliers.length} supplier`;
-  if (!DB.suppliers.length) supBody.innerHTML='<tr><td colspan="4" class="empty-row">Belum ada data supplier</td></tr>';
-  else supBody.innerHTML=DB.suppliers.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.phone||'-')}</td><td>${esc(s.address||'-')}</td>
-    <td class="t-center"><button class="btn sm ghost" onclick="openSupplierModal('${s.id}')">Edit</button> <button class="btn sm danger-soft" onclick="deleteSupplier('${s.id}')">Hapus</button></td></tr>`).join('');
+  const supBody = $('#suppliersTableBody'); if (!supBody) return;
+  $('#supplierCount').textContent = `${DB.suppliers.length} supplier`;
+  if (!DB.suppliers.length) supBody.innerHTML = '<tr><td colspan="4" class="empty-row">Belum ada data supplier</td></tr>';
+  else supBody.innerHTML = DB.suppliers.map(s => `<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.phone||'-')}</td><td>${esc(s.address||'-')}</td><td class="t-center"><button class="btn sm ghost" onclick="openSupplierModal('${s.id}')">Edit</button> <button class="btn sm danger-soft" onclick="deleteSupplier('${s.id}')">Hapus</button></td></tr>`).join('');
 
-  $('#kulakanSupplier').innerHTML = '<option value="">-- Umum / Tanpa Supplier --</option>' + DB.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  $('#kulakanSupplier').innerHTML = DB.suppliers.length ? DB.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('') : '<option value="">-- Supplier Umum --</option>';
   const prods = branchProducts();
-  $('#kulakanProduct').innerHTML = prods.length ? prods.map(p=>`<option value="${p.id}">${esc(p.name)} (${esc(p.sku)}) - Stok ${p.stock}</option>`).join('') : '<option value="">Belum ada produk</option>';
+  $('#kulakanProduct').innerHTML = prods.length ? prods.map(p=>`<option value="${p.id}">${esc(p.name)} (Stok: ${p.stock})</option>`).join('') : '<option value="">-- Belum ada produk --</option>';
   onKulakanProductChange(); renderKulakanCart();
 
-  const pBody=$('#purchasesTableBody');
-  const brPurchases = (DB.purchases || []).filter(p => (p.branchId || 'br_main') === DB.activeBranchId);
-  $('#purchaseCount').textContent=`${brPurchases.length} transaksi`;
-  if (!brPurchases.length) pBody.innerHTML='<tr><td colspan="6" class="empty-row">Belum ada riwayat pembelian</td></tr>';
-  else pBody.innerHTML=brPurchases.map(p=>`<tr><td><b>${esc(p.invoice)}</b></td><td>${fmtDateTime(p.ts)}</td><td>${esc(p.supplierName||'-')}</td>
-    <td class="t-center">${p.items.reduce((s,i)=>s+i.qty,0)}</td><td class="t-right"><b>${rp(p.total)}</b></td>
-    <td class="t-center"><button class="btn sm ghost" onclick="viewPurchaseDetail('${p.id}')">Detail</button></td></tr>`).join('');
+  const purBody = $('#purchasesTableBody');
+  const purList = (DB.purchases || []).filter(p => (p.branchId || 'br_main') === DB.activeBranchId);
+  $('#purchaseCount').textContent = `${purList.length} transaksi`;
+  if (!purList.length) purBody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada riwayat pembelian</td></tr>';
+  else purBody.innerHTML = purList.map(p => `<tr><td><b>${esc(p.invoice)}</b></td><td>${fmtDateTime(p.ts)}</td><td>${esc(p.supplierName||'Umum')}</td><td class="t-center">${p.items.reduce((s,i)=>s+i.qty,0)}</td><td class="t-right"><b>${rp(p.total)}</b></td><td class="t-center"><button class="btn sm ghost" onclick="viewPurchaseDetail('${p.id}')">Detail</button></td></tr>`).join('');
 }
-function onKulakanProductChange() { const p = branchProducts().find(x=>x.id===$('#kulakanProduct').value); if (p) $('#kulakanPrice').value = p.cost || 0; }
+function onKulakanProductChange() { const id=$('#kulakanProduct').value; const p=branchProducts().find(x=>x.id===id); if (p) $('#kulakanPrice').value=p.cost||0; }
 function addKulakanItem() {
-  const pid=$('#kulakanProduct').value, p=branchProducts().find(x=>x.id===pid); if (!p) { toast('Pilih produk','warn'); return; }
+  const pid=$('#kulakanProduct').value, p=branchProducts().find(x=>x.id===pid);
+  if (!p) { toast('Pilih produk terlebih dahulu','warn'); return; }
   const qty=Math.max(1,Math.floor(num($('#kulakanQty').value))), price=Math.max(0,num($('#kulakanPrice').value));
-  const ex=kulakanCart.find(i=>i.productId===pid);
+  const ex=kulakanCart.find(i=>i.productId===p.id);
   if (ex) { ex.qty+=qty; ex.price=price; ex.subtotal=ex.qty*price; }
   else kulakanCart.push({productId:p.id,sku:p.sku,name:p.name,qty,price,subtotal:qty*price});
   $('#kulakanQty').value=1; renderKulakanCart();
@@ -4001,194 +3934,142 @@ function addKulakanItem() {
 function removeKulakanItem(pid) { kulakanCart=kulakanCart.filter(i=>i.productId!==pid); renderKulakanCart(); }
 function clearKulakanCart() { kulakanCart=[]; renderKulakanCart(); }
 function renderKulakanCart() {
-  const body=$('#kulakanCartBody'); if (!body) return;
-  if (!kulakanCart.length) body.innerHTML='<tr><td colspan="5" class="empty-row" style="padding:20px">Daftar kulakan kosong</td></tr>';
-  else body.innerHTML=kulakanCart.map(it=>`<tr><td><b>${esc(it.name)}</b> <small style="color:var(--muted)">(${esc(it.sku)})</small></td><td class="t-center">${it.qty}</td><td class="t-right">${rp(it.price)}</td><td class="t-right"><b>${rp(it.subtotal)}</b></td><td class="t-center"><button class="row-del" onclick="removeKulakanItem('${it.productId}')">&times;</button></td></tr>`).join('');
+  const body = $('#kulakanCartBody'); if (!body) return;
+  if (!kulakanCart.length) body.innerHTML = '<tr><td colspan="5" class="empty-row" style="padding:18px">Belum ada barang ditambahkan</td></tr>';
+  else body.innerHTML = kulakanCart.map(it => `<tr><td><b>${esc(it.name)}</b></td><td class="t-center">${it.qty}</td><td class="t-right">${rp(it.price)}</td><td class="t-right"><b>${rp(it.subtotal)}</b></td><td class="t-center"><button class="row-del" onclick="removeKulakanItem('${it.productId}')">&times;</button></td></tr>`).join('');
   $('#kulakanTotal').textContent = rp(kulakanCart.reduce((s,i)=>s+i.subtotal,0));
 }
 function saveKulakan() {
   if (!kulakanCart.length) { toast('Daftar kulakan kosong','warn'); return; }
-  const supId=$('#kulakanSupplier').value, sup=DB.suppliers.find(s=>s.id===supId), note=($('#kulakanNote').value||'').trim();
-  const total=kulakanCart.reduce((s,i)=>s+i.subtotal,0);
-  kulakanCart.forEach(it=>{ const p=branchProducts().find(x=>x.id===it.productId); if (p) { p.stock+=it.qty; if (it.price>0) p.cost=it.price; } });
-  const inv='PO-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+String(DB.purchases.length+1).padStart(4,'0');
-  DB.purchases.unshift({id:uid(),branchId:DB.activeBranchId,invoice:inv,ts:Date.now(),supplierName:sup?sup.name:'Umum',note,items:JSON.parse(JSON.stringify(kulakanCart)),total});
-  DB.cashFlow.unshift({id:uid(),branchId:DB.activeBranchId,ts:Date.now(),type:'keluar',category:'Kulakan / Pembelian',note:inv+(sup?' - '+sup.name:''),amount:total,fromDrawer:false});
-  kulakanCart=[]; $('#kulakanNote').value=''; saveDB(); renderPurchasesView(); toast('Pembelian disimpan & stok diperbarui');
+  const supId=$('#kulakanSupplier').value, sup=DB.suppliers.find(s=>s.id===supId);
+  const note=($('#kulakanNote').value||'').trim(), total=kulakanCart.reduce((s,i)=>s+i.subtotal,0);
+  kulakanCart.forEach(it => { const p=DB.products.find(x=>x.id===it.productId); if (p) { p.stock+=it.qty; if (it.price>0) p.cost=it.price; } });
+  const pur = { id:uid(), branchId:DB.activeBranchId, invoice:'PO-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+String(DB.purchases.length+1).padStart(4,'0'), ts:Date.now(), supplierName:sup?sup.name:'Supplier Umum', note, items:JSON.parse(JSON.stringify(kulakanCart)), total, user:session?session.name:'Owner' };
+  DB.purchases.unshift(pur);
+  DB.cashFlow.unshift({ id:uid(), branchId:DB.activeBranchId, ts:Date.now(), type:'keluar', category:'Kulakan / Pembelian Stok', note:pur.invoice+' · '+pur.supplierName, amount:total, fromDrawer:true, user:session?session.name:'Owner' });
+  saveDB();
+  enqueueSyncEvent('purchase', pur);
+  kulakanCart=[]; $('#kulakanNote').value=''; renderPurchasesView(); toast('Pembelian disimpan & stok bertambah');
 }
 function viewPurchaseDetail(id) {
   const p=DB.purchases.find(x=>x.id===id); if (!p) return;
-  $('#purchaseDetailBody').innerHTML=`<div style="margin-bottom:12px"><b>${esc(p.invoice)}</b> · ${fmtDateTime(p.ts)} · Supplier: <b>${esc(p.supplierName)}</b></div>
-    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Produk</th><th class="t-center">Qty</th><th class="t-right">Harga Beli</th><th class="t-right">Subtotal</th></tr></thead>
-    <tbody>${p.items.map(it=>`<tr><td>${esc(it.name)}</td><td class="t-center">${it.qty}</td><td class="t-right">${rp(it.price)}</td><td class="t-right"><b>${rp(it.subtotal)}</b></td></tr>`).join('')}</tbody></table></div>
-    <div style="text-align:right;margin-top:12px;font-size:15px">Total: <b>${rp(p.total)}</b></div>`;
+  $('#purchaseDetailBody').innerHTML=`<div class="grid2" style="margin-bottom:14px"><div><small style="color:var(--muted)">No. Faktur</small><div style="font-weight:800">${esc(p.invoice)}</div></div><div><small style="color:var(--muted)">Supplier</small><div style="font-weight:800">${esc(p.supplierName)}</div></div></div>
+  <div class="tbl-wrap"><table class="tbl" style="min-width:460px"><thead><tr><th>Produk</th><th class="t-center">Qty</th><th class="t-right">Harga Beli</th><th class="t-right">Subtotal</th></tr></thead>
+  <tbody>${p.items.map(it=>`<tr><td>${esc(it.name)}</td><td class="t-center">${it.qty}</td><td class="t-right">${rp(it.price)}</td><td class="t-right"><b>${rp(it.subtotal)}</b></td></tr>`).join('')}</tbody></table></div>
+  <div style="text-align:right;margin-top:12px;font-size:15px">Total: <b>${rp(p.total)}</b></div>`;
   openModal('purchaseDetailModal');
 }
 
-/* ============================================================
-   KEUANGAN
-   ============================================================ */
-function addCashFlow() {
-  const type=$('#cf_type').value, category=($('#cf_category').value||'').trim()||(type==='masuk'?'Pemasukan Lain':'Operasional');
-  const note=($('#cf_note').value||'').trim(), amount=Math.max(0,num($('#cf_amount').value)), fromDrawer=$('#cf_fromDrawer').checked;
-  if (amount<=0) { toast('Nominal harus lebih dari 0','error'); return; }
-  DB.cashFlow.unshift({id:uid(),branchId:DB.activeBranchId,ts:Date.now(),type,category,note,amount,fromDrawer});
-  saveDB(); $('#cf_amount').value=''; $('#cf_note').value=''; renderFinanceView(); toast('Catatan keuangan disimpan');
-}
-function deleteCashFlow(id) { DB.cashFlow=DB.cashFlow.filter(c=>c.id!==id); saveDB(); renderFinanceView(); toast('Dihapus','warn'); }
 function renderFinanceView() {
   const trxs = branchTransactions();
   const cfs = branchCashFlow();
-  const salesIn = trxs.reduce((s,t)=>s+(t.status==='Lunas' ? (t.total||0) : (t.paidAmount||0)),0);
-  const otherIn = cfs.filter(c=>c.type==='masuk').reduce((s,c)=>s+(c.amount||0),0);
-  const out = cfs.filter(c=>c.type==='keluar').reduce((s,c)=>s+(c.amount||0),0);
-  $('#finPemasukan').textContent=rp(salesIn+otherIn); $('#finPengeluaran').textContent=rp(out); $('#finSaldo').textContent=rp(salesIn+otherIn-out);
-
-  const body=$('#cashFlowTableBody'); $('#cfCount').textContent=`${cfs.length} catatan`;
-  if (!cfs.length) { body.innerHTML='<tr><td colspan="6" class="empty-row">Belum ada catatan arus kas</td></tr>'; return; }
-  body.innerHTML=cfs.map(c=>`<tr><td>${fmtDateTime(c.ts)}</td><td><b>${esc(c.category)}</b></td><td>${esc(c.note||'-')}</td>
-    <td class="t-center"><span class="badge ${c.type==='masuk'?'green':'red'}">${c.type==='masuk'?'Masuk':'Keluar'}</span></td>
-    <td class="t-right"><b style="color:${c.type==='masuk'?'var(--primary-dark)':'var(--danger)'}">${c.type==='masuk'?'+':'-'} ${rp(c.amount)}</b></td>
-    <td class="t-center"><button class="btn sm danger-soft" onclick="deleteCashFlow('${c.id}')">Hapus</button></td></tr>`).join('');
+  const salesIn = trxs.reduce((s,t) => s + (t.paidAmount != null ? t.paidAmount : (t.total||0)), 0);
+  const cfIn = cfs.filter(c=>c.type==='masuk').reduce((s,c)=>s+(c.amount||0),0);
+  const cfOut = cfs.filter(c=>c.type==='keluar').reduce((s,c)=>s+(c.amount||0),0);
+  $('#finPemasukan').textContent = rp(salesIn + cfIn);
+  $('#finPengeluaran').textContent = rp(cfOut);
+  $('#finSaldo').textContent = rp(salesIn + cfIn - cfOut);
+  const body = $('#cashFlowTableBody');
+  $('#cfCount').textContent = `${cfs.length} catatan`;
+  if (!cfs.length) { body.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada catatan arus kas</td></tr>'; return; }
+  body.innerHTML = cfs.map(c => `<tr><td>${fmtDateTime(c.ts)}</td><td><b>${esc(c.category)}</b></td><td>${esc(c.note||'-')}</td><td class="t-center"><span class="badge ${c.type==='masuk'?'green':'red'}">${c.type==='masuk'?'Masuk':'Keluar'}</span></td><td class="t-right"><b>${rp(c.amount)}</b></td><td class="t-center"><button class="btn sm danger-soft" onclick="deleteCashFlow('${c.id}')">Hapus</button></td></tr>`).join('');
 }
+function addCashFlow() {
+  const type=$('#cf_type').value, category=($('#cf_category').value||'').trim()||(type==='masuk'?'Pemasukan Lain':'Pengeluaran');
+  const note=($('#cf_note').value||'').trim(), amount=Math.max(0,num($('#cf_amount').value)), fromDrawer=!!$('#cf_fromDrawer').checked;
+  if (amount<=0) { toast('Nominal harus lebih dari 0','error'); return; }
+  const cf = { id:uid(), branchId:DB.activeBranchId, ts:Date.now(), type, category, note, amount, fromDrawer, user:session?session.name:'Owner' };
+  DB.cashFlow.unshift(cf);
+  saveDB();
+  enqueueSyncEvent('cashflow', cf);
+  $('#cf_note').value=''; $('#cf_amount').value=''; renderFinanceView(); toast('Arus kas dicatat');
+}
+function deleteCashFlow(id) { DB.cashFlow=DB.cashFlow.filter(c=>c.id!==id); saveDB(); renderFinanceView(); toast('Catatan dihapus','warn'); }
 
 /* ============================================================
-   SHIFT KASIR
+   SHIFT, ABSENSI & MANAJEMEN USER
    ============================================================ */
-function getCurrentShift() { return (DB.currentShifts || {})[DB.activeBranchId] || null; }
-function setCurrentShift(val) { if (!DB.currentShifts) DB.currentShifts = {}; DB.currentShifts[DB.activeBranchId] = val; }
-function calcShiftTotals(s) {
-  const end=s.closedAt||Date.now();
-  const txs=branchTransactions().filter(t=>t.ts>=s.openedAt&&t.ts<=end);
-  const cashSales=txs.filter(t=>t.method==='Tunai').reduce((sum,t)=>sum+(t.total||0),0);
-  const nonCashSales=txs.filter(t=>t.method!=='Tunai'&&t.method!=='Kasbon').reduce((sum,t)=>sum+(t.total||0),0);
-  const cfs=branchCashFlow().filter(c=>c.ts>=s.openedAt&&c.ts<=end&&c.fromDrawer);
-  const drawerIn=cfs.filter(c=>c.type==='masuk').reduce((sum,c)=>sum+(c.amount||0),0);
-  const drawerOut=cfs.filter(c=>c.type==='keluar').reduce((sum,c)=>sum+(c.amount||0),0);
-  const expectedCash=(s.openingCash||0)+cashSales+drawerIn-drawerOut;
-  return {txCount:txs.length,cashSales,nonCashSales,drawerIn,drawerOut,expectedCash};
+function getActiveShift() { return DB.currentShifts ? DB.currentShifts[DB.activeBranchId] : null; }
+function setActiveShift(val) { if (!DB.currentShifts) DB.currentShifts = {}; DB.currentShifts[DB.activeBranchId] = val; }
+function calcExpectedDrawer(sh) {
+  const cashSales = branchTransactions().filter(t => t.ts >= sh.openedAt && (t.method === 'Tunai' || (t.method === 'Kasbon' && (t.paidAmount||0) > 0)))
+    .reduce((s,t) => s + (t.method === 'Tunai' ? (t.total||0) : (t.paidAmount||0)), 0);
+  const cfs = branchCashFlow().filter(c => c.ts >= sh.openedAt && c.fromDrawer);
+  const cfIn = cfs.filter(c=>c.type==='masuk').reduce((s,c)=>s+(c.amount||0),0);
+  const cfOut = cfs.filter(c=>c.type==='keluar').reduce((s,c)=>s+(c.amount||0),0);
+  return (sh.openingCash||0) + cashSales + cfIn - cfOut;
 }
 function renderShiftsView() {
-  const cur = getCurrentShift();
-  $('#openShiftCard').classList.toggle('hidden', !!cur);
-  $('#closeShiftCard').classList.toggle('hidden', !cur);
-  if (!cur) $('#shiftStatusContent').innerHTML='<div style="padding:12px;background:var(--warn-light);color:#B45309;border-radius:10px;font-weight:700">Belum ada shift aktif pada cabang ini.</div>';
-  else {
-    const info=calcShiftTotals(cur);
-    $('#shiftStatusContent').innerHTML=`<div class="grid3">
-      <div style="background:var(--slate-50);padding:12px;border-radius:10px"><small style="color:var(--muted)">Kasir</small><div><b>${esc(cur.cashier)}</b></div></div>
-      <div style="background:var(--slate-50);padding:12px;border-radius:10px"><small style="color:var(--muted)">Modal Awal</small><div><b>${rp(cur.openingCash)}</b></div></div>
-      <div style="background:var(--primary-light);padding:12px;border-radius:10px"><small style="color:var(--primary-dark)">Kas Laci Seharusnya</small><div><b style="color:var(--primary-dark)">${rp(info.expectedCash)}</b></div></div>
-    </div>`;
+  const box = $('#shiftStatusContent'); if (!box) return;
+  const openCard = $('#openShiftCard'), closeCard = $('#closeShiftCard');
+  const sh = getActiveShift();
+  if (sh) {
+    openCard.classList.add('hidden'); closeCard.classList.remove('hidden');
+    const exp = calcExpectedDrawer(sh);
+    box.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px"><div><span class="badge green">SHIFT AKTIF</span><div style="margin-top:6px;font-size:13.5px">Dibuka oleh <b>${esc(sh.cashier)}</b> pada <b>${fmtDateTime(sh.openedAt)}</b></div></div>
+    <div style="text-align:right"><small style="color:var(--muted)">Kas Seharusnya di Laci</small><div style="font-size:21px;font-weight:800;color:var(--primary-dark)">${rp(exp)}</div></div></div>`;
+  } else {
+    openCard.classList.remove('hidden'); closeCard.classList.add('hidden');
+    box.innerHTML = `<span class="badge warn">BELUM ADA SHIFT AKTIF</span> <span style="font-size:13px;color:var(--muted);margin-left:8px">Silakan buka shift baru sebelum bertransaksi.</span>`;
   }
-  const body=$('#shiftHistoryBody');
-  const brShifts = (DB.shifts || []).filter(s => (s.branchId || 'br_main') === DB.activeBranchId);
-  $('#shiftHistoryCount').textContent=`${brShifts.length} shift`;
-  if (!brShifts.length) body.innerHTML='<tr><td colspan="8" class="empty-row">Belum ada riwayat shift</td></tr>';
-  else body.innerHTML=brShifts.map(s=>`<tr><td>${fmtDateTime(s.openedAt)}</td><td>${fmtDateTime(s.closedAt)}</td><td>${esc(s.cashier)}</td>
-    <td class="t-right">${rp(s.openingCash)}</td><td class="t-right">${rp(s.expectedCash)}</td><td class="t-right">${rp(s.actualCash)}</td>
-    <td class="t-right"><b style="color:${s.diff<0?'var(--danger)':'var(--primary-dark)'}">${rp(s.diff)}</b></td>
-    <td class="t-center"><button class="btn sm ghost" onclick="printShiftReceipt('${s.id}')">Rekap</button></td></tr>`).join('');
+  const body = $('#shiftHistoryBody');
+  const shList = (DB.shifts || []).filter(s => (s.branchId || 'br_main') === DB.activeBranchId);
+  $('#shiftHistoryCount').textContent = `${shList.length} shift`;
+  if (!shList.length) body.innerHTML = '<tr><td colspan="8" class="empty-row">Belum ada riwayat shift</td></tr>';
+  else body.innerHTML = shList.map(s => { const diff=s.actualCash-s.expectedCash; return `<tr><td>${fmtDateTime(s.openedAt)}</td><td>${fmtDateTime(s.closedAt)}</td><td>${esc(s.cashier)}</td><td class="t-right">${rp(s.openingCash)}</td><td class="t-right">${rp(s.expectedCash)}</td><td class="t-right"><b>${rp(s.actualCash)}</b></td><td class="t-right"><b style="color:${diff<0?'var(--danger)':'var(--primary-dark)'}">${diff>=0?'+':''}${rp(diff)}</b></td><td class="t-center"><button class="btn sm ghost" onclick="printShiftSummary('${s.id}')">Rekap</button></td></tr>`; }).join('');
 }
 function openShift() {
-  if (getCurrentShift()) return;
-  const openingCash=Math.max(0,num($('#shiftOpeningCash').value));
-  setCurrentShift({id:uid(),branchId:DB.activeBranchId,openedAt:Date.now(),cashier:session?session.name:'Kasir',openingCash});
+  if (getActiveShift()) { toast('Masih ada shift aktif','warn'); return; }
+  const openingCash = Math.max(0, num($('#shiftOpeningCash').value));
+  setActiveShift({ id:uid(), branchId:DB.activeBranchId, openedAt:Date.now(), cashier:session?session.name:'Kasir', openingCash });
   saveDB(); $('#shiftOpeningCash').value=''; renderShiftsView(); toast('Shift dibuka');
 }
 function closeShift() {
-  const cur=getCurrentShift(); if (!cur) return;
-  const actualCash=Math.max(0,num($('#shiftActualCash').value)), note=($('#shiftCloseNote').value||'').trim();
-  const info=calcShiftTotals(cur), closedAt=Date.now();
-  const rec={...cur,closedAt,...info,actualCash,diff:actualCash-info.expectedCash,note};
-  DB.shifts.unshift(rec); setCurrentShift(null); saveDB();
-  $('#shiftActualCash').value=''; $('#shiftCloseNote').value=''; renderShiftsView(); printShiftReceipt(rec.id); toast('Shift ditutup');
+  const sh = getActiveShift(); if (!sh) return;
+  const actualCash = Math.max(0, num($('#shiftActualCash').value)), note = ($('#shiftCloseNote').value||'').trim();
+  const expectedCash = calcExpectedDrawer(sh);
+  const done = Object.assign({}, sh, { closedAt:Date.now(), expectedCash, actualCash, diff:actualCash-expectedCash, note });
+  DB.shifts.unshift(done); setActiveShift(null); saveDB();
+  enqueueSyncEvent('shift_close', done);
+  $('#shiftActualCash').value=''; $('#shiftCloseNote').value=''; renderShiftsView(); printShiftSummary(done.id); toast('Shift ditutup');
 }
-function printShiftReceipt(id) {
-  const s=DB.shifts.find(x=>x.id===id); if (!s) return;
-  const paper=$('#receiptPaper'); paper.className='receipt-paper'+(String(DB.settings.receiptWidth)==='58'?' w58':'');
-  paper.innerHTML=`<div class="rp-center"><div class="rp-store">${esc(DB.settings.storeName||'TOKO')}</div><div class="rp-small"><b>REKAP TUTUP SHIFT</b></div></div>
-    <div class="rp-line"></div><div class="rp-row"><span class="rp-l">Kasir</span><span class="rp-r">${esc(s.cashier)}</span></div>
+function printShiftSummary(id) {
+  const s = DB.shifts.find(x=>x.id===id); if (!s) return;
+  const paper = $('#receiptPaper'), st = DB.settings, is58 = String(st.receiptWidth)==='58';
+  paper.className = 'receipt-paper' + (is58?' w58':'');
+  paper.innerHTML = `<div class="rp-center"><div class="rp-store">${esc(st.storeName||'TOKO')}</div><div class="rp-small">REKAP TUTUP SHIFT KASIR</div></div><div class="rp-line"></div>
+    <div class="rp-row"><span class="rp-l">Kasir</span><span class="rp-r">${esc(s.cashier)}</span></div>
     <div class="rp-row"><span class="rp-l">Buka</span><span class="rp-r">${fmtDateTime(s.openedAt)}</span></div>
-    <div class="rp-row"><span class="rp-l">Tutup</span><span class="rp-r">${fmtDateTime(s.closedAt)}</span></div>
-    <div class="rp-line"></div>
+    <div class="rp-row"><span class="rp-l">Tutup</span><span class="rp-r">${fmtDateTime(s.closedAt)}</span></div><div class="rp-line"></div>
     <div class="rp-row"><span class="rp-l">Modal Awal</span><span class="rp-r">${rp(s.openingCash)}</span></div>
-    <div class="rp-row"><span class="rp-l">Penjualan Tunai</span><span class="rp-r">${rp(s.cashSales)}</span></div>
-    <div class="rp-row"><span class="rp-l">Non-Tunai</span><span class="rp-r">${rp(s.nonCashSales)}</span></div>
-    <div class="rp-row rp-total"><span class="rp-l">Kas Seharusnya</span><span class="rp-r">${rp(s.expectedCash)}</span></div>
-    <div class="rp-row rp-total"><span class="rp-l">Kas Aktual</span><span class="rp-r">${rp(s.actualCash)}</span></div>
-    <div class="rp-row rp-total"><span class="rp-l">Selisih</span><span class="rp-r">${rp(s.diff)}</span></div>`;
+    <div class="rp-row"><span class="rp-l">Kas Seharusnya</span><span class="rp-r">${rp(s.expectedCash)}</span></div>
+    <div class="rp-row"><span class="rp-l">Kas Aktual</span><span class="rp-r">${rp(s.actualCash)}</span></div><div class="rp-line"></div>
+    <div class="rp-row rp-total"><span class="rp-l">Selisih</span><span class="rp-r">${s.diff>=0?'+':''}${rp(s.diff)}</span></div>`;
   openModal('receiptModal');
 }
 
-/* ============================================================
-   ABSENSI PEGAWAI
-   ============================================================ */
-function fmtDuration(ms) {
-  if (!ms || ms < 0) return '-';
-  const mins = Math.floor(ms / 60000);
-  const h = Math.floor(mins / 60), m = mins % 60;
-  return `${h} jam ${m} mnt`;
-}
 function renderAttendanceView() {
+  const box = $('#attendanceToday'); if (!box || !session) return;
   const today = dateKey(new Date());
-  $('#attDateLabel').textContent = new Date().toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
-  const todayRec = (DB.attendance || []).find(a => a.userId === session.id && a.date === today);
-  const box = $('#attendanceToday');
-  if (!todayRec) {
-    box.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-      <div><b>Halo, ${esc(session.name)}!</b><div class="hint-text">Anda belum melakukan absen masuk hari ini.</div></div>
-      <button class="btn primary" onclick="clockIn()">✓ Absen Masuk Sekarang</button>
-    </div>`;
-  } else if (!todayRec.clockOut) {
-    box.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-      <div><span class="badge green">Sedang Bertugas</span> <b style="margin-left:6px">${esc(session.name)}</b><div class="hint-text">Jam Masuk: <b>${new Date(todayRec.clockIn).toLocaleTimeString('id-ID')}</b></div></div>
-      <button class="btn danger" onclick="clockOut()">Absen Pulang</button>
-    </div>`;
-  } else {
-    box.innerHTML = `<div style="padding:12px;background:var(--primary-light);border-radius:10px;color:var(--primary-dark);font-weight:700">
-      ✓ Absensi hari ini selesai. Masuk: ${new Date(todayRec.clockIn).toLocaleTimeString('id-ID')} · Pulang: ${new Date(todayRec.clockOut).toLocaleTimeString('id-ID')} (${fmtDuration(todayRec.clockOut - todayRec.clockIn)})
-    </div>`;
-  }
+  $('#attDateLabel').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const rec = DB.attendance.find(a => a.date === today && a.name === session.name);
+  if (!rec) box.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px"><div><span class="badge warn">BELUM ABSEN MASUK</span><div style="margin-top:6px;font-size:13px">Halo <b>${esc(session.name)}</b>, silakan catat jam masuk.</div></div><button class="btn primary" onclick="clockIn()">Clock In (Masuk)</button></div>`;
+  else if (!rec.out) box.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px"><div><span class="badge green">SUDAH MASUK</span><div style="margin-top:6px;font-size:13px">Masuk pada <b>${new Date(rec.in).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</b></div></div><button class="btn danger" onclick="clockOut()">Clock Out (Pulang)</button></div>`;
+  else box.innerHTML = `<span class="badge blue">ABSENSI LENGKAP</span> <span style="font-size:13px;margin-left:8px">Masuk <b>${new Date(rec.in).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</b> · Pulang <b>${new Date(rec.out).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</b></span>`;
+  const body = $('#attendanceTableBody'); $('#attCount').textContent = `${DB.attendance.length} catatan`;
+  if (!DB.attendance.length) { body.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada riwayat absensi</td></tr>'; return; }
+  body.innerHTML = DB.attendance.map(a => {
+    const inT = new Date(a.in).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    const outT = a.out ? new Date(a.out).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) : '-';
+    let dur = '-'; if (a.out) { const m = Math.max(0,Math.round((a.out-a.in)/60000)); dur = Math.floor(m/60)+'j '+(m%60)+'m'; }
+    return `<tr><td>${esc(a.date)}</td><td><b>${esc(a.name)}</b></td><td>${a.role==='owner'?'Owner':'Kasir'}</td><td class="t-center">${inT}</td><td class="t-center">${outT}</td><td class="t-center">${dur}</td></tr>`;
+  }).join('');
+}
+function clockIn() { if (!session) return; const today=dateKey(new Date()); if (DB.attendance.some(a=>a.date===today&&a.name===session.name)) return; const att = {id:uid(),date:today,name:session.name,role:session.role,in:Date.now(),out:null}; DB.attendance.unshift(att); saveDB(); enqueueSyncEvent('attendance', att); renderAttendanceView(); toast('Clock In berhasil'); }
+function clockOut() { if (!session) return; const today=dateKey(new Date()); const rec=DB.attendance.find(a=>a.date===today&&a.name===session.name); if (!rec||rec.out) return; rec.out=Date.now(); saveDB(); enqueueSyncEvent('attendance', rec); renderAttendanceView(); toast('Clock Out berhasil'); }
 
-  const body = $('#attendanceTableBody');
-  const list = DB.attendance || [];
-  $('#attCount').textContent = `${list.length} catatan`;
-  if (!list.length) { body.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada riwayat absensi</td></tr>'; return; }
-  body.innerHTML = list.map(a => `<tr>
-    <td><b>${esc(a.date)}</b></td>
-    <td>${esc(a.userName)}</td>
-    <td><span class="badge ${a.role==='owner'?'purple':'blue'}">${a.role==='owner'?'Owner':'Kasir'}</span></td>
-    <td class="t-center">${a.clockIn ? new Date(a.clockIn).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) : '-'}</td>
-    <td class="t-center">${a.clockOut ? new Date(a.clockOut).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) : '<span class="badge warn">Belum Pulang</span>'}</td>
-    <td class="t-center">${a.clockOut ? fmtDuration(a.clockOut - a.clockIn) : '-'}</td>
-  </tr>`).join('');
-}
-function clockIn() {
-  const today = dateKey(new Date());
-  if ((DB.attendance || []).some(a => a.userId === session.id && a.date === today)) return;
-  DB.attendance.unshift({ id: uid(), userId: session.id, userName: session.name, role: session.role, date: today, clockIn: Date.now(), clockOut: null });
-  saveDB(); renderAttendanceView(); toast('Absen masuk berhasil dicatat!');
-}
-function clockOut() {
-  const today = dateKey(new Date());
-  const rec = (DB.attendance || []).find(a => a.userId === session.id && a.date === today && !a.clockOut);
-  if (!rec) return;
-  rec.clockOut = Date.now();
-  saveDB(); renderAttendanceView(); toast('Absen pulang berhasil dicatat!');
-}
-
-/* ============================================================
-   MANAJEMEN USER / MULTI KASIR (CEK KUOTA TRIAL)
-   ============================================================ */
+/* MANAJEMEN USER */
 function openUserModal(id) {
-  if (!id) {
-    const lic = getLicenseInfo();
-    if (!lic.isPro && (DB.users || []).length >= TRIAL_LIMITS.maxUsers) {
-      promptUpgrade(`Batas maksimal ${TRIAL_LIMITS.maxUsers} akun user/kasir pada Trial Version telah tercapai. Upgrade ke Full Version (PRO) untuk multi kasir tanpa batas.`);
-      return;
-    }
-  }
   if (id) {
     const u = DB.users.find(x => x.id === id); if (!u) return;
     $('#userModalTitle').textContent = 'Edit Karyawan';
@@ -4196,171 +4077,165 @@ function openUserModal(id) {
     $('#uf_pin').value = u.pin; $('#uf_active').value = u.active !== false ? '1' : '0';
   } else {
     $('#userModalTitle').textContent = 'Tambah Karyawan';
-    $('#uf_id').value = ''; $('#uf_name').value = ''; $('#uf_role').value = 'kasir';
-    $('#uf_pin').value = ''; $('#uf_active').value = '1';
+    $('#uf_id').value = ''; $('#uf_name').value = ''; $('#uf_role').value = 'kasir'; $('#uf_pin').value = ''; $('#uf_active').value = '1';
   }
   openModal('userModal');
 }
 function saveUser() {
-  const id = $('#uf_id').value;
-  const name = ($('#uf_name').value || '').trim();
-  const role = $('#uf_role').value;
-  const pin = ($('#uf_pin').value || '').trim();
-  const active = $('#uf_active').value === '1';
-  if (!name) { toast('Nama wajib diisi', 'error'); return; }
-  if (!/^\d{4}$/.test(pin)) { toast('PIN harus tepat 4 digit angka', 'error'); return; }
+  const id = $('#uf_id').value, name = ($('#uf_name').value || '').trim(), role = $('#uf_role').value;
+  const pin = ($('#uf_pin').value || '').trim(), active = $('#uf_active').value === '1';
+  if (!name) { toast('Nama karyawan wajib diisi', 'error'); return; }
+  if (!/^\d{4}$/.test(pin)) { toast('PIN harus 4 digit angka', 'error'); return; }
   if (id) {
     const u = DB.users.find(x => x.id === id);
     if (u) Object.assign(u, { name, role, pin, active });
-    toast('Data user diperbarui');
+    toast('Data karyawan diperbarui');
   } else {
-    const lic = getLicenseInfo();
-    if (!lic.isPro && (DB.users || []).length >= TRIAL_LIMITS.maxUsers) {
-      closeModal('userModal');
-      promptUpgrade(`Batas maksimal ${TRIAL_LIMITS.maxUsers} akun user/kasir pada Trial Version telah tercapai.`);
-      return;
-    }
     DB.users.push({ id: uid(), name, role, pin, active });
-    toast('Karyawan baru ditambahkan');
+    toast('Karyawan ditambahkan');
   }
   saveDB(); closeModal('userModal'); renderUsersTable();
 }
 function deleteUser(id) {
-  if (id === session.id) { toast('Tidak bisa menghapus akun yang sedang login', 'error'); return; }
+  if (session && session.id === id) { toast('Tidak dapat menghapus akun yang sedang login', 'error'); return; }
+  if (DB.users.filter(u => u.role === 'owner' && u.active !== false).length <= 1 && DB.users.find(u => u.id === id)?.role === 'owner') {
+    toast('Minimal harus ada 1 akun Owner aktif', 'error'); return;
+  }
   DB.users = DB.users.filter(u => u.id !== id);
-  saveDB(); renderUsersTable(); toast('User dihapus', 'warn');
+  saveDB(); renderUsersTable(); toast('Akun karyawan dihapus', 'warn');
 }
 function renderUsersTable() {
   const body = $('#usersTableBody'); if (!body) return;
   const today = dateKey(new Date());
-  body.innerHTML = (DB.users || []).map(u => {
-    const omzet = branchTransactions().filter(t => t.cashier === u.name && dateKey(new Date(t.ts)) === today).reduce((s,t) => s + (t.total||0), 0);
+  body.innerHTML = DB.users.map(u => {
+    const omzetToday = DB.transactions.filter(t => t.cashier === u.name && dateKey(new Date(t.ts)) === today).reduce((s,t) => s + (t.total||0), 0);
     return `<tr>
       <td><b>${esc(u.name)}</b></td>
-      <td><span class="badge ${u.role==='owner'?'purple':'blue'}">${u.role==='owner'?'Owner / Admin':'Kasir'}</span></td>
-      <td class="t-center"><code>••••</code></td>
-      <td class="t-center"><span class="badge ${u.active!==false?'green':'red'}">${u.active!==false?'Aktif':'Nonaktif'}</span></td>
-      <td class="t-right"><b>${rp(omzet)}</b></td>
+      <td><span class="badge ${u.role === 'owner' ? 'purple' : 'blue'}">${u.role === 'owner' ? 'Owner' : 'Kasir'}</span></td>
+      <td class="t-center"><code>****</code></td>
+      <td class="t-center"><span class="badge ${u.active !== false ? 'green' : 'red'}">${u.active !== false ? 'Aktif' : 'Nonaktif'}</span></td>
+      <td class="t-right"><b>${rp(omzetToday)}</b></td>
       <td class="t-center"><button class="btn sm ghost" onclick="openUserModal('${u.id}')">Edit</button> <button class="btn sm danger-soft" onclick="deleteUser('${u.id}')">Hapus</button></td>
     </tr>`;
   }).join('');
 }
 
 /* ============================================================
-   RIWAYAT & LAPORAN LANJUTAN
+   RIWAYAT & LAPORAN LANJUTAN (TOP 10, KATEGORI, KASIR, JAM SIBUK, PDF)
    ============================================================ */
-function initHistoryDates() { if (!$('#filterFrom').value) setQuickRange('7'); }
-function setQuickRange(type) {
-  const to=new Date(), from=new Date();
-  if (type==='7') from.setDate(from.getDate()-6);
-  else if (type==='month') from.setDate(1);
-  $('#filterFrom').value=dateKey(from); $('#filterTo').value=dateKey(to); renderHistory();
+function initHistoryDates() { const f=$('#filterFrom'), t=$('#filterTo'); if (!f||!t||f.value) return; const today=new Date(), ago=new Date(); ago.setDate(today.getDate()-6); f.value=dateKey(ago); t.value=dateKey(today); }
+function setQuickRange(r) {
+  const today=new Date(), f=$('#filterFrom'), t=$('#filterTo'); t.value=dateKey(today);
+  if (r==='today') f.value=dateKey(today);
+  else if (r==='month') f.value=dateKey(new Date(today.getFullYear(),today.getMonth(),1));
+  else { const a=new Date(); a.setDate(today.getDate()-6); f.value=dateKey(a); }
+  renderHistory();
 }
 function getFilteredTransactions() {
-  const f=$('#filterFrom').value, t=$('#filterTo').value;
-  return branchTransactions().filter(tx => { const k=dateKey(new Date(tx.ts)); if (f&&k<f) return false; if (t&&k>t) return false; return true; });
+  initHistoryDates();
+  const from = $('#filterFrom').value || '0000-00-00', to = $('#filterTo').value || '9999-12-31';
+  return branchTransactions().filter(t => { const k = dateKey(new Date(t.ts)); return k >= from && k <= to; });
 }
 function renderHistory() {
-  const list=getFilteredTransactions();
-  const omzet=list.reduce((s,t)=>s+(t.total||0),0);
-  const modal=list.reduce((s,t)=>s+(t.totalCost||0),0);
-  const laba=list.reduce((s,t)=>s+(t.profit||0),0);
-  $('#repOmzet').textContent=rp(omzet); $('#repModal').textContent=rp(modal);
-  $('#repLaba').textContent=rp(laba); $('#repCount').textContent=list.length;
-  $('#repRangeLabel').textContent=`${$('#filterFrom').value||'Awal'} s/d ${$('#filterTo').value||'Sekarang'} (${list.length} nota)`;
+  const list = getFilteredTransactions();
+  const from = $('#filterFrom').value, to = $('#filterTo').value;
+  $('#repOmzet').textContent = rp(list.reduce((s,t)=>s+(t.total||0),0));
+  $('#repModal').textContent = rp(list.reduce((s,t)=>s+(t.totalCost||0),0));
+  $('#repLaba').textContent = rp(list.reduce((s,t)=>s+(t.profit||0),0));
+  $('#repCount').textContent = list.length;
+  $('#repRangeLabel').textContent = `${from} s/d ${to}`;
 
-  const body=$('#historyTableBody');
-  if (!list.length) body.innerHTML='<tr><td colspan="9" class="empty-row">Tidak ada transaksi pada periode ini</td></tr>';
-  else body.innerHTML=list.map(t=>`<tr>
-    <td><b>${esc(t.invoice)}</b></td><td>${fmtDateTime(t.ts)}</td><td>${esc(t.cashier||'-')}</td>
-    <td><span class="badge blue">${esc(t.method||'Tunai')}</span></td><td class="t-center">${t.items.reduce((s,i)=>s+i.qty,0)}</td>
-    <td class="t-right"><b>${rp(t.total)}</b></td><td class="t-right" style="color:var(--primary-dark);font-weight:700">${rp(t.profit)}</td>
+  const body = $('#historyTableBody');
+  if (!list.length) body.innerHTML = '<tr><td colspan="9" class="empty-row">Tidak ada transaksi pada rentang ini</td></tr>';
+  else body.innerHTML = list.map(t => `<tr>
+    <td><b>${esc(t.invoice)}</b></td>
+    <td>${fmtDateTime(t.ts)}</td>
+    <td>${esc(t.cashier||'-')}</td>
+    <td><span class="badge ${t.method==='Kasbon'?'warn':'gray'}">${esc(t.method||'-')}</span></td>
+    <td class="t-center">${t.items.reduce((s,i)=>s+i.qty,0)}</td>
+    <td class="t-right"><b>${rp(t.total)}</b></td>
+    <td class="t-right" style="color:var(--primary-dark)">${rp(t.profit)}</td>
     <td class="t-center"><span class="badge ${t.status==='Belum Lunas'?'red':'green'}">${esc(t.status||'Lunas')}</span></td>
-    <td class="t-center no-print"><button class="btn sm ghost" onclick="viewTxDetail('${t.id}')">Detail</button> <button class="btn sm primary" onclick="reprintTx('${t.id}')">Struk</button></td></tr>`).join('');
+    <td class="t-center no-print"><button class="btn sm ghost" onclick="viewTrxDetail('${t.id}')">Detail</button> <button class="btn sm primary" onclick="reprintTrx('${t.id}')">Struk</button></td></tr>`).join('');
 
   const prodMap = {};
-  list.forEach(t => (t.items || []).forEach(it => {
-    const k = it.name;
-    if (!prodMap[k]) prodMap[k] = { name: it.name, category: it.category || 'Umum', qty: 0, omzet: 0, laba: 0 };
-    prodMap[k].qty += it.qty;
-    prodMap[k].omzet += it.subtotal;
-    prodMap[k].laba += (it.subtotal - (it.cost || 0) * it.qty);
+  list.forEach(t => t.items.forEach(it => {
+    const key = it.name;
+    if (!prodMap[key]) prodMap[key] = { name: it.name, category: it.category || 'Umum', qty: 0, omzet: 0, profit: 0 };
+    prodMap[key].qty += it.qty;
+    prodMap[key].omzet += it.subtotal;
+    prodMap[key].profit += (it.subtotal - (it.cost || 0) * it.qty);
   }));
-  const topList = Object.values(prodMap).sort((a,b) => b.qty - a.qty).slice(0, 10);
+  const top10 = Object.values(prodMap).sort((a,b) => b.qty - a.qty).slice(0, 10);
   const topBody = $('#topProductsBody');
-  if (!topList.length) topBody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada data penjualan produk</td></tr>';
-  else topBody.innerHTML = topList.map((p, i) => `<tr>
-    <td><b>#${i+1}</b></td><td><b>${esc(p.name)}</b></td><td><span class="badge gray">${esc(p.category)}</span></td>
-    <td class="t-center"><span class="badge green">${p.qty} pcs</span></td>
-    <td class="t-right"><b>${rp(p.omzet)}</b></td><td class="t-right" style="color:var(--primary-dark)">${rp(p.laba)}</td>
-  </tr>`).join('');
+  if (!top10.length) topBody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada data penjualan produk</td></tr>';
+  else topBody.innerHTML = top10.map((p, idx) => `<tr><td><b>#${idx+1}</b></td><td><b>${esc(p.name)}</b></td><td><span class="badge gray">${esc(p.category)}</span></td><td class="t-center"><span class="badge green">${p.qty} unit</span></td><td class="t-right"><b>${rp(p.omzet)}</b></td><td class="t-right" style="color:var(--primary-dark)">${rp(p.profit)}</td></tr>`).join('');
 
-  const catMap = {}, cashierMap = {};
-  list.forEach(t => {
-    const cName = t.cashier || 'Kasir';
-    if (!cashierMap[cName]) cashierMap[cName] = { name: cName, count: 0, total: 0 };
-    cashierMap[cName].count++; cashierMap[cName].total += (t.total || 0);
-    (t.items || []).forEach(it => {
-      const cat = it.category || 'Umum';
-      catMap[cat] = (catMap[cat] || 0) + it.subtotal;
-    });
-  });
+  const catMap = {};
+  list.forEach(t => t.items.forEach(it => { const c = it.category || 'Umum'; catMap[c] = (catMap[c] || 0) + it.subtotal; }));
   const catEntries = Object.entries(catMap).sort((a,b) => b[1] - a[1]);
   const maxCat = catEntries.length ? catEntries[0][1] : 1;
-  $('#categoryReportBox').innerHTML = catEntries.length ? catEntries.map(([cat, val]) => `
-    <div class="bar-row"><div class="br-lbl">${esc(cat)}</div><div class="br-track"><div class="br-fill" style="width:${Math.round(val/maxCat*100)}%"></div></div><div class="br-val">${rp(val)}</div></div>`).join('') : '<div class="empty-row">Belum ada data</div>';
+  $('#categoryReportBox').innerHTML = !catEntries.length ? '<div class="empty-row">Belum ada data</div>' :
+    catEntries.map(([c, val]) => `<div class="bar-row"><div class="br-lbl">${esc(c)}</div><div class="br-track"><div class="br-fill" style="width:${Math.round(val/maxCat*100)}%"></div></div><div class="br-val">${rp(val)}</div></div>`).join('');
 
-  const cashEntries = Object.values(cashierMap).sort((a,b) => b.total - a.total);
-  $('#cashierReportBody').innerHTML = cashEntries.length ? cashEntries.map(c => `<tr><td><b>${esc(c.name)}</b></td><td class="t-center">${c.count}</td><td class="t-right"><b>${rp(c.total)}</b></td></tr>`).join('') : '<tr><td colspan="3" class="empty-row">Belum ada data</td></tr>';
+  const casMap = {};
+  list.forEach(t => { const c = t.cashier || 'Kasir'; if (!casMap[c]) casMap[c] = { count: 0, total: 0 }; casMap[c].count++; casMap[c].total += t.total || 0; });
+  const casEntries = Object.entries(casMap).sort((a,b) => b[1].total - a[1].total);
+  $('#cashierReportBody').innerHTML = !casEntries.length ? '<tr><td colspan="3" class="empty-row">Belum ada data</td></tr>' :
+    casEntries.map(([c, d]) => `<tr><td><b>${esc(c)}</b></td><td class="t-center">${d.count}</td><td class="t-right"><b>${rp(d.total)}</b></td></tr>`).join('');
 
-  const hours = Array.from({length: 24}, (_, h) => ({ h, count: 0, omzet: 0 }));
-  list.forEach(t => { const hr = new Date(t.ts).getHours(); hours[hr].count++; hours[hr].omzet += (t.total || 0); });
-  const maxH = Math.max(...hours.map(x => x.omzet), 1);
-  const activeHours = hours.filter(x => x.count > 0);
-  $('#hourlyReportBox').innerHTML = activeHours.length ? activeHours.map(x => `
-    <div class="bar-row"><div class="br-lbl">${String(x.h).padStart(2,'0')}:00 - ${String(x.h).padStart(2,'0')}:59 (${x.count}x)</div><div class="br-track"><div class="br-fill" style="width:${Math.round(x.omzet/maxH*100)}%"></div></div><div class="br-val">${rp(x.omzet)}</div></div>`).join('') : '<div class="empty-row">Belum ada transaksi pada rentang tanggal ini</div>';
+  const hours = Array(24).fill(0);
+  list.forEach(t => { const h = new Date(t.ts).getHours(); hours[h] += t.total || 0; });
+  const maxH = Math.max(...hours, 1);
+  $('#hourlyReportBox').innerHTML = hours.map((val, h) => {
+    const lbl = String(h).padStart(2,'0') + ':00 - ' + String(h).padStart(2,'0') + ':59';
+    return `<div class="bar-row"><div class="br-lbl">${lbl}</div><div class="br-track"><div class="br-fill" style="width:${Math.round(val/maxH*100)}%"></div></div><div class="br-val">${rp(val)}</div></div>`;
+  }).join('');
 }
-function viewTxDetail(id) {
-  const t=DB.transactions.find(x=>x.id===id); if (!t) return;
-  $('#detailBody').innerHTML=`<div style="margin-bottom:12px"><b>${esc(t.invoice)}</b> · ${fmtDateTime(t.ts)} · Kasir: <b>${esc(t.cashier)}</b> · Status: <b>${esc(t.status||'Lunas')}</b></div>
-    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Produk</th><th class="t-center">Qty</th><th class="t-right">Harga</th><th class="t-right">Subtotal</th></tr></thead>
-    <tbody>${t.items.map(it=>`<tr><td>${esc(it.name)}</td><td class="t-center">${it.qty}</td><td class="t-right">${rp(it.netPrice||it.price)}</td><td class="t-right"><b>${rp(it.subtotal)}</b></td></tr>`).join('')}</tbody></table></div>
-    <div style="text-align:right;margin-top:12px;font-size:15px">Total: <b>${rp(t.total)}</b></div>`;
+function viewTrxDetail(id) {
+  const t = DB.transactions.find(x=>x.id===id); if (!t) return;
+  $('#detailBody').innerHTML = `<div class="grid2" style="margin-bottom:14px"><div><small style="color:var(--muted)">No. Nota</small><div style="font-weight:800">${esc(t.invoice)}</div></div><div><small style="color:var(--muted)">Waktu & Kasir</small><div>${fmtDateTime(t.ts)} · <b>${esc(t.cashier)}</b></div></div></div>
+    ${t.customerName ? `<div style="margin-bottom:10px;font-size:12.5px">Pelanggan: <b>${esc(t.customerName)}</b> · Status: <span class="badge ${t.status==='Belum Lunas'?'red':'green'}">${esc(t.status||'Lunas')}</span></div>` : ''}
+    <div class="tbl-wrap"><table class="tbl" style="min-width:460px"><thead><tr><th>Produk</th><th class="t-right">Harga</th><th class="t-center">Qty</th><th class="t-right">Subtotal</th></tr></thead>
+    <tbody>${t.items.map(it=>`<tr><td>${esc(it.name)}</td><td class="t-right">${rp(it.netPrice||it.price)}</td><td class="t-center">${it.qty}</td><td class="t-right"><b>${rp(it.subtotal)}</b></td></tr>`).join('')}</tbody></table></div>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;font-size:13px">
+      <div>Subtotal: <b>${rp(t.subtotal)}</b></div>
+      ${t.discount>0?`<div>Diskon: <b>- ${rp(t.discount)}</b></div>`:''}
+      ${t.voucherDiscount>0?`<div>Voucher (${esc(t.voucherCode)}): <b>- ${rp(t.voucherDiscount)}</b></div>`:''}
+      ${t.tax>0?`<div>PPN (${t.taxPercent}%): <b>${rp(t.tax)}</b></div>`:''}
+      <div style="font-size:16px;color:var(--primary-dark)">Total: <b>${rp(t.total)}</b></div>
+    </div>`;
   openModal('detailModal');
 }
-function reprintTx(id) { const t=DB.transactions.find(x=>x.id===id); if (!t) return; lastReceiptTx=t; renderReceipt(t); openModal('receiptModal'); }
-function exportCSV() {
-  const list=getFilteredTransactions(); if (!list.length) { toast('Tidak ada data untuk diekspor','warn'); return; }
-  const rows=[['No Nota','Tanggal','Cabang','Kasir','Pelanggan','Metode','Status','Total','Laba']];
-  list.forEach(t=>rows.push([t.invoice,fmtDateTime(t.ts),t.branchName||'',t.cashier||'',t.customerName||'Umum',t.method,t.status||'Lunas',t.total,t.profit]));
-  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8;'}),`laporan_${$('#filterFrom').value||'all'}.csv`); toast('CSV berhasil diunduh');
-}
+function reprintTrx(id) { const t = DB.transactions.find(x=>x.id===id); if (!t) return; lastReceiptTx = t; renderReceipt(t); openModal('receiptModal'); }
 function printReportPDF() {
   document.body.classList.add('print-report');
   window.print();
   setTimeout(() => document.body.classList.remove('print-report'), 500);
 }
+function exportCSV() {
+  const list = getFilteredTransactions();
+  if (!list.length) { toast('Tidak ada data untuk diekspor','warn'); return; }
+  const rows = [['No Nota','Cabang','Tanggal','Kasir','Pelanggan','Metode','Status','Jumlah Item','Subtotal','Diskon','Voucher','PPN','Total','Modal','Laba Bersih']];
+  list.forEach(t => rows.push([t.invoice, t.branchName||'Pusat', fmtDateTime(t.ts), t.cashier||'', t.customerName||'Umum', t.method||'', t.status||'Lunas', t.items.reduce((s,i)=>s+i.qty,0), t.subtotal, t.discount, t.voucherDiscount||0, t.tax, t.total, t.totalCost, t.profit]));
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  downloadBlob(new Blob([csv], {type:'text/csv;charset=utf-8;'}), `laporan-kasir-${$('#filterFrom').value}-sd-${$('#filterTo').value}.csv`);
+  toast('Laporan CSV diunduh');
+}
 
 /* ============================================================
-   MULTI CABANG & QR CODE LOKASI PER CABANG (CEK KUOTA TRIAL)
+   MULTI CABANG & QR CODE PETA LOKASI PER CABANG
    ============================================================ */
 function openBranchModal(id) {
-  if (!id) {
-    const lic = getLicenseInfo();
-    if (!lic.isPro && (DB.branches || []).length >= TRIAL_LIMITS.maxBranches) {
-      promptUpgrade(`Batas maksimal ${TRIAL_LIMITS.maxBranches} cabang pada Trial Version telah tercapai. Upgrade ke Full Version (PRO) untuk membuka fitur Multi Cabang.`);
-      return;
-    }
-  }
   if (id) {
     const b = DB.branches.find(x => x.id === id); if (!b) return;
-    $('#branchModalTitle').textContent = 'Edit Cabang';
-    $('#bf_id').value = b.id; $('#bf_name').value = b.name; $('#bf_phone').value = b.phone || ''; $('#bf_address').value = b.address || '';
+    $('#branchModalTitle').textContent = 'Edit Cabang Toko';
+    $('#bf_id').value = b.id; $('#bf_name').value = b.name;
+    $('#bf_phone').value = b.phone || ''; $('#bf_address').value = b.address || '';
     $('#bf_mapUrl').value = b.mapUrl || '';
     $('#bf_copy_wrap').style.display = 'none';
   } else {
-    $('#branchModalTitle').textContent = 'Tambah Cabang Baru';
+    $('#branchModalTitle').textContent = 'Tambah Cabang Toko';
     $('#bf_id').value = ''; $('#bf_name').value = ''; $('#bf_phone').value = ''; $('#bf_address').value = '';
     $('#bf_mapUrl').value = '';
     $('#bf_copy_wrap').style.display = 'flex';
@@ -4368,28 +4243,22 @@ function openBranchModal(id) {
   openModal('branchModal');
 }
 function saveBranch() {
-  const id = $('#bf_id').value;
-  const name = ($('#bf_name').value || '').trim();
-  const phone = ($('#bf_phone').value || '').trim();
-  const address = ($('#bf_address').value || '').trim();
+  const id = $('#bf_id').value, name = ($('#bf_name').value || '').trim();
+  const phone = ($('#bf_phone').value || '').trim(), address = ($('#bf_address').value || '').trim();
   let mapUrl = ($('#bf_mapUrl').value || '').trim();
-  if (!mapUrl && address) mapUrl = buildGoogleMapsUrl(address, name);
   if (!name) { toast('Nama cabang wajib diisi', 'error'); return; }
+  if (!mapUrl && address) mapUrl = buildGoogleMapsUrl(address, name);
+
   if (id) {
     const b = DB.branches.find(x => x.id === id);
     if (b) Object.assign(b, { name, phone, address, mapUrl });
-    toast('Cabang diperbarui');
+    toast('Data cabang diperbarui');
   } else {
-    const lic = getLicenseInfo();
-    if (!lic.isPro && (DB.branches || []).length >= TRIAL_LIMITS.maxBranches) {
-      closeModal('branchModal');
-      promptUpgrade(`Batas maksimal ${TRIAL_LIMITS.maxBranches} cabang pada Trial Version telah tercapai.`);
-      return;
-    }
     const newId = 'br_' + uid();
     DB.branches.push({ id: newId, name, phone, address, mapUrl });
     if ($('#bf_copy_prods').checked) {
-      branchProducts().forEach(p => {
+      const currentProds = branchProducts();
+      currentProds.forEach(p => {
         DB.products.push({ ...p, id: uid(), branchId: newId, stock: 0 });
       });
     }
@@ -4398,28 +4267,13 @@ function saveBranch() {
   saveDB(); closeModal('branchModal'); renderBranchSwitcher(); renderBranchesTable();
 }
 
-let activeModalBranchName = 'cabang';
-function openBranchQrModal(branchId) {
-  const b = DB.branches.find(x => x.id === branchId); if (!b) return;
-  activeModalBranchName = b.name || 'cabang';
-  const url = (b.mapUrl && b.mapUrl.trim()) ? b.mapUrl.trim() : buildGoogleMapsUrl(b.address, b.name);
-  $('#branchQrTitle').textContent = 'QR Peta Lokasi · ' + b.name;
-  $('#branchQrAddress').textContent = b.address || b.name;
-  $('#branchQrUrlText').textContent = url;
-  renderQRCodeInto($('#branchQrCanvasBox'), url, 160);
-  openModal('branchQrModal');
-}
-function downloadModalBranchQR() {
-  downloadQRCanvasFromBox($('#branchQrCanvasBox'), `QR-Lokasi-${activeModalBranchName.replace(/\s+/g,'_')}.png`);
-}
-
 function openDeleteBranchModal(id) {
-  if (DB.branches.length <= 1) {
-    toast('Minimal harus ada 1 cabang aktif', 'error');
-    return;
-  }
   const b = DB.branches.find(x => x.id === id);
   if (!b) return;
+  if (DB.branches.length <= 1) {
+    toast('Minimal harus tersisa 1 cabang aktif', 'error');
+    return;
+  }
   $('#del_branch_id').value = b.id;
   $('#del_branch_name').textContent = b.name;
   openModal('deleteBranchModal');
@@ -4429,14 +4283,14 @@ function confirmDeleteBranch() {
   const id = $('#del_branch_id').value;
   if (!id || DB.branches.length <= 1) {
     closeModal('deleteBranchModal');
-    toast('Minimal harus ada 1 cabang aktif', 'error');
     return;
   }
-  const target = DB.branches.find(x => x.id === id);
+  const removedBranch = DB.branches.find(b => b.id === id);
   DB.branches = DB.branches.filter(b => b.id !== id);
   DB.products = DB.products.filter(p => (p.branchId || 'br_main') !== id);
   DB.cashFlow = DB.cashFlow.filter(c => (c.branchId || 'br_main') !== id);
   DB.shifts = DB.shifts.filter(s => (s.branchId || 'br_main') !== id);
+  DB.pendings = DB.pendings.filter(p => (p.branchId || 'br_main') !== id);
   if (DB.currentShifts && DB.currentShifts[id]) delete DB.currentShifts[id];
 
   if (DB.activeBranchId === id) {
@@ -4446,7 +4300,22 @@ function confirmDeleteBranch() {
   closeModal('deleteBranchModal');
   renderBranchSwitcher();
   renderBranchesTable();
-  toast('Cabang "' + (target ? target.name : '') + '" berhasil dihapus', 'warn');
+  toast('Cabang "' + (removedBranch ? removedBranch.name : '') + '" berhasil dihapus', 'warn');
+}
+
+let currentModalBranchName = 'Cabang';
+function openBranchQrModal(branchId) {
+  const b = DB.branches.find(x => x.id === branchId); if (!b) return;
+  currentModalBranchName = b.name || 'Cabang';
+  const url = (b.mapUrl && b.mapUrl.trim()) ? b.mapUrl.trim() : buildGoogleMapsUrl(b.address, b.name);
+  $('#branchQrTitle').textContent = 'QR Lokasi: ' + b.name;
+  $('#branchQrAddress').textContent = b.address || b.name;
+  $('#branchQrUrlText').textContent = url;
+  renderQRCodeInto($('#branchQrCanvasBox'), url, 150);
+  openModal('branchQrModal');
+}
+function downloadModalBranchQR() {
+  downloadQRCanvasFromBox($('#branchQrCanvasBox'), 'QR-Lokasi-' + currentModalBranchName.replace(/\s+/g, '-') + '.png');
 }
 
 function renderBranchesTable() {
@@ -4454,13 +4323,18 @@ function renderBranchesTable() {
   body.innerHTML = DB.branches.map(b => {
     const isAct = b.id === DB.activeBranchId;
     const canDelete = DB.branches.length > 1;
+    const hasMap = !!(b.mapUrl && b.mapUrl.trim());
     return `<tr>
       <td><b>${esc(b.name)}</b></td>
-      <td>${esc(b.address || '-')}</td>
+      <td>
+        <div>${esc(b.address || '-')}</div>
+        ${hasMap ? `<small style="color:var(--primary-dark);font-weight:600">📍 Peta Google Maps terpasang</small>` : ''}
+      </td>
       <td>${esc(b.phone || '-')}</td>
-      <td class="t-center">${isAct ? '<span class="badge green">Aktif Sekarang</span>' : `<button class="btn sm ghost" onclick="switchBranch('${b.id}')">Pilih Cabang</button>`}</td>
+      <td class="t-center">${isAct ? '<span class="badge green">Cabang Aktif</span>' : '<span class="badge gray">Standby</span>'}</td>
       <td class="t-center">
-        <button class="btn sm soft" onclick="openBranchQrModal('${b.id}')" title="Lihat QR Code Peta Lokasi">QR Peta</button>
+        <button class="btn sm ghost" onclick="openBranchQrModal('${b.id}')" title="Lihat & Unduh QR Peta Lokasi">QR Peta</button>
+        ${!isAct ? `<button class="btn sm primary" onclick="switchBranch('${b.id}')">Pilih</button>` : ''}
         <button class="btn sm ghost" onclick="openBranchModal('${b.id}')">Edit</button>
         ${canDelete ? `<button class="btn sm danger-soft" onclick="openDeleteBranchModal('${b.id}')">Hapus</button>` : ''}
       </td>
@@ -4469,57 +4343,64 @@ function renderBranchesTable() {
 }
 
 /* ============================================================
-   MODE ONLINE-OFFLINE AUTO-SYNC + ANTREAN OTOMATIS (CEK PRO)
+   MODE ONLINE-OFFLINE AUTO-SYNC (DETEKSI JARINGAN + ANTREAN OTOMATIS)
    ============================================================ */
 let isSyncingNow = false;
 
 function updateNetSyncUI() {
   const online = navigator.onLine;
-  const qLen = (DB && DB.syncQueue) ? DB.syncQueue.length : 0;
+  const qLen = (DB && Array.isArray(DB.syncQueue)) ? DB.syncQueue.length : 0;
+
   const chip = $('#netSyncChip');
   const lbl = $('#netSyncLabel');
-  const pill = $('#navSyncQueuePill');
-
-  if (pill) {
-    pill.textContent = qLen;
-    pill.classList.toggle('hidden', qLen === 0);
-  }
-
   if (chip && lbl) {
     chip.classList.remove('connected', 'offline', 'syncing');
     if (isSyncingNow) {
       chip.classList.add('syncing');
       lbl.textContent = 'Syncing...';
-    } else if (!online) {
-      chip.classList.add('offline');
-      lbl.textContent = qLen > 0 ? `Offline (${qLen} Antre)` : 'Offline';
-    } else {
+    } else if (online) {
       chip.classList.add('connected');
-      lbl.textContent = qLen > 0 ? `Online (${qLen} Antre)` : 'Online';
+      lbl.textContent = qLen > 0 ? `Online (${qLen} antre)` : 'Online';
+    } else {
+      chip.classList.add('offline');
+      lbl.textContent = qLen > 0 ? `Offline (${qLen} antre)` : 'Offline';
     }
   }
 
+  const pill = $('#navSyncQueuePill');
+  if (pill) {
+    pill.textContent = qLen;
+    pill.classList.toggle('hidden', qLen === 0);
+  }
+
+  const badge = $('#syncStatusBadge');
   const banner = $('#syncLiveBanner');
-  if (banner) {
+  const bTitle = $('#syncBannerTitle');
+  const bSub = $('#syncBannerSub');
+  const btnFlush = $('#btnFlushQueue');
+
+  if (badge) {
+    badge.className = 'badge ' + (online ? 'green' : 'warn');
+    badge.textContent = online ? 'Online (Terhubung)' : 'Offline Mode';
+  }
+  if (banner && bTitle && bSub) {
     banner.classList.toggle('online', online);
     banner.classList.toggle('offline', !online);
-    $('#syncBannerTitle').textContent = online
+    bTitle.textContent = online
       ? 'Perangkat Terhubung ke Internet (Online)'
-      : 'Perangkat Sedang Offline — Mode Lokal Aktif';
-    $('#syncBannerSub').textContent = qLen > 0
-      ? `${qLen} perubahan transaksi/data tersimpan di antrean & akan dikirim otomatis saat online`
-      : 'Semua data lokal sudah sinkron (0 antrean tertunda)';
-    const btnFlush = $('#btnFlushQueue');
-    if (btnFlush) btnFlush.disabled = !online || qLen === 0 || isSyncingNow;
+      : 'Perangkat Sedang Offline — Transaksi Disimpan Lokal';
+    bSub.textContent = qLen > 0
+      ? `Antrean offline: ${qLen} data menunggu disinkronkan ke cloud`
+      : 'Semua data lokal sudah tersinkronisasi (0 antrean)';
+  }
+  if (btnFlush) {
+    btnFlush.disabled = !online || qLen === 0 || isSyncingNow;
   }
 }
 
 function onNetChipClick() {
-  if (!navigator.onLine) {
-    toast('Mode Offline: semua transaksi tetap tersimpan aman di perangkat & akan auto-sync saat online', 'warn');
-    return;
-  }
-  if ((DB.syncQueue || []).length > 0 && DB.settings.syncUrl) {
+  const qLen = (DB.syncQueue || []).length;
+  if (navigator.onLine && DB.settings.syncUrl && qLen > 0) {
     flushSyncQueue(false);
   } else {
     switchView('sync');
@@ -4533,34 +4414,30 @@ function enqueueSyncEvent(eventType, payload) {
     type: eventType,
     ts: Date.now(),
     branchId: DB.activeBranchId,
-    payload
+    data: payload
   });
   saveDB();
   updateNetSyncUI();
 
-  if (navigator.onLine && DB.settings.syncUrl && DB.settings.syncAuto !== false && getLicenseInfo().isPro) {
+  if (navigator.onLine && DB.settings.syncUrl && DB.settings.syncAuto !== false) {
     flushSyncQueue(true);
   }
 }
 
-async function flushSyncQueue(silent = false) {
+async function flushSyncQueue(silent = true) {
   if (isSyncingNow) return;
-  if (!getLicenseInfo().isPro) {
-    if (!silent) promptUpgrade('Fitur Cloud Auto-Sync hanya aktif pada Full Version (PRO).');
-    return;
-  }
-  const queue = DB.syncQueue || [];
-  if (!queue.length) {
-    if (!silent) toast('Tidak ada antrean offline untuk dikirim');
-    return;
-  }
-  if (!navigator.onLine) {
-    if (!silent) toast('Perangkat masih offline. Antrean akan dikirim otomatis begitu online.', 'warn');
+  const q = DB.syncQueue || [];
+  if (!q.length) {
+    if (!silent) toast('Tidak ada antrean offline yang perlu dikirim', 'warn');
     return;
   }
   const url = (DB.settings.syncUrl || '').trim();
   if (!url) {
     if (!silent) toast('Isi Endpoint URL Sync terlebih dahulu di menu Online Sync', 'warn');
+    return;
+  }
+  if (!navigator.onLine) {
+    if (!silent) toast('Perangkat sedang offline. Data akan dikirim otomatis saat online.', 'warn');
     return;
   }
 
@@ -4570,29 +4447,30 @@ async function flushSyncQueue(silent = false) {
   try {
     const headers = { 'Content-Type': 'application/json' };
     if (DB.settings.syncKey) headers['Authorization'] = 'Bearer ' + DB.settings.syncKey;
-
+    const batch = q.slice();
     const res = await fetch(url, {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        action: 'sync_queue_batch',
-        source: 'KasirPintarPro',
-        syncedAt: Date.now(),
-        events: queue
+        action: 'sync_queue',
+        sentAt: Date.now(),
+        storeName: DB.settings.storeName,
+        events: batch
       })
     });
-
     if (!res.ok) throw new Error('HTTP ' + res.status);
 
-    DB.syncQueue = [];
+    const sentIds = new Set(batch.map(item => item.id));
+    DB.syncQueue = (DB.syncQueue || []).filter(item => !sentIds.has(item.id));
     DB.settings.lastSync = Date.now();
     saveDB();
-    if ($('#syncLastInfo')) $('#syncLastInfo').textContent = 'Terakhir sinkron: ' + fmtDateTime(DB.settings.lastSync);
-    if ($('#syncStatusBadge')) { $('#syncStatusBadge').textContent = 'Terhubung'; $('#syncStatusBadge').className = 'badge green'; }
-    toast(`${queue.length} data antrean offline berhasil di-sync ke Cloud!`);
+
+    if ($('#syncLastInfo')) {
+      $('#syncLastInfo').textContent = 'Terakhir auto-sync berhasil: ' + fmtDateTime(DB.settings.lastSync);
+    }
+    if (!silent) toast(`${batch.length} data antrean berhasil disinkronkan ke cloud!`);
   } catch (err) {
-    console.warn('Auto-sync gagal:', err);
-    if (!silent) toast('Gagal mengirim antrean ke server. Data tetap aman di antrean lokal.', 'error');
+    if (!silent) toast('Gagal mengirim antrean ke server: ' + err.message, 'error');
   } finally {
     isSyncingNow = false;
     updateNetSyncUI();
@@ -4601,91 +4479,79 @@ async function flushSyncQueue(silent = false) {
 
 window.addEventListener('online', () => {
   updateNetSyncUI();
-  toast('Koneksi internet kembali online!');
-  if (DB && DB.settings && DB.settings.syncUrl && DB.settings.syncAuto !== false && (DB.syncQueue || []).length > 0 && getLicenseInfo().isPro) {
-    setTimeout(() => flushSyncQueue(false), 800);
+  const qLen = (DB && DB.syncQueue) ? DB.syncQueue.length : 0;
+  if (qLen > 0 && DB.settings.syncUrl && DB.settings.syncAuto !== false) {
+    toast(`Koneksi kembali online! Menyinkronkan ${qLen} data antrean...`);
+    flushSyncQueue(false);
+  } else {
+    toast('Perangkat kembali Online');
   }
 });
+
 window.addEventListener('offline', () => {
   updateNetSyncUI();
-  toast('Koneksi terputus — beralih ke Mode Offline (data otomatis diantrekan)', 'warn');
+  toast('Mode Offline aktif: transaksi tetap berjalan & akan otomatis sync saat online', 'warn');
 });
 
 function fillSyncFields() {
   $('#sync_url').value = DB.settings.syncUrl || '';
   $('#sync_key').value = DB.settings.syncKey || '';
   $('#sync_auto').checked = DB.settings.syncAuto !== false;
-  $('#syncLastInfo').textContent = DB.settings.lastSync ? ('Terakhir sinkron: ' + fmtDateTime(DB.settings.lastSync)) : 'Belum pernah disinkronkan.';
-  $('#syncStatusBadge').textContent = DB.settings.syncUrl ? 'Siap Sync' : 'Offline Mode';
-  $('#syncStatusBadge').className = 'badge ' + (DB.settings.syncUrl ? 'green' : 'blue');
+  $('#syncLastInfo').textContent = DB.settings.lastSync ? ('Terakhir disinkronkan: ' + fmtDateTime(DB.settings.lastSync)) : 'Belum pernah disinkronkan.';
   updateNetSyncUI();
 }
 function saveSyncSettings() {
-  if (!getLicenseInfo().isPro) {
-    promptUpgrade('Konfigurasi Cloud Auto-Sync hanya tersedia pada Full Version (PRO).');
-    return;
-  }
   DB.settings.syncUrl = ($('#sync_url').value || '').trim();
   DB.settings.syncKey = ($('#sync_key').value || '').trim();
-  DB.settings.syncAuto = $('#sync_auto').checked;
-  saveDB(); fillSyncFields(); toast('Pengaturan Sync disimpan');
-  if (navigator.onLine && DB.settings.syncUrl && (DB.syncQueue || []).length > 0) {
+  DB.settings.syncAuto = !!$('#sync_auto').checked;
+  saveDB(); toast('Konfigurasi Cloud Sync disimpan');
+  if (navigator.onLine && DB.settings.syncUrl && (DB.syncQueue || []).length > 0 && DB.settings.syncAuto) {
     flushSyncQueue(false);
   }
 }
 async function syncPushNow(silent = false) {
-  if (!getLicenseInfo().isPro) {
-    if (!silent) promptUpgrade('Sinkronisasi Cloud penuh hanya tersedia pada Full Version (PRO).');
-    return;
-  }
   const url = (DB.settings.syncUrl || '').trim();
   if (!url) { if (!silent) toast('Isi Endpoint URL Sync terlebih dahulu', 'warn'); return; }
-  if (!navigator.onLine) { if (!silent) toast('Perangkat sedang offline', 'warn'); return; }
+  if (!navigator.onLine) { if (!silent) toast('Perangkat sedang offline, tidak dapat push penuh sekarang', 'warn'); return; }
   isSyncingNow = true;
   updateNetSyncUI();
   try {
     const headers = { 'Content-Type': 'application/json' };
     if (DB.settings.syncKey) headers['Authorization'] = 'Bearer ' + DB.settings.syncKey;
-    const res = await fetch(url, {
-      method: 'POST', headers,
-      body: JSON.stringify({ action: 'push_full', syncedAt: Date.now(), data: DB })
-    });
+    const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ action: 'push', db: DB }) });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     DB.syncQueue = [];
     DB.settings.lastSync = Date.now(); saveDB();
-    if ($('#syncLastInfo')) $('#syncLastInfo').textContent = 'Terakhir sinkron: ' + fmtDateTime(DB.settings.lastSync);
-    if ($('#syncStatusBadge')) { $('#syncStatusBadge').textContent = 'Terhubung'; $('#syncStatusBadge').className = 'badge green'; }
-    if (!silent) toast('Seluruh database berhasil di-sync ke Cloud!');
+    if ($('#syncLastInfo')) $('#syncLastInfo').textContent = 'Terakhir disinkronkan: ' + fmtDateTime(DB.settings.lastSync);
+    if (!silent) toast('Database berhasil dikirim ke Cloud!');
   } catch (e) {
-    if (!silent) toast('Gagal terhubung ke server sync (Periksa URL / CORS)', 'error');
+    if (!silent) toast('Gagal terhubung ke server sync: ' + e.message, 'error');
   } finally {
     isSyncingNow = false;
     updateNetSyncUI();
   }
 }
 async function syncPullNow() {
-  if (!getLicenseInfo().isPro) {
-    promptUpgrade('Fitur Ambil Data dari Cloud (Pull) hanya tersedia pada Full Version (PRO).');
-    return;
-  }
   const url = (DB.settings.syncUrl || '').trim();
   if (!url) { toast('Isi Endpoint URL Sync terlebih dahulu', 'warn'); return; }
   if (!navigator.onLine) { toast('Perangkat sedang offline', 'warn'); return; }
+  isSyncingNow = true;
+  updateNetSyncUI();
   try {
     const headers = {};
     if (DB.settings.syncKey) headers['Authorization'] = 'Bearer ' + DB.settings.syncKey;
     const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=pull', { headers });
-    const json = await res.json();
-    const remote = json.data || json;
-    if (remote && Array.isArray(remote.products)) {
-      localStorage.setItem(DB_KEY, JSON.stringify(remote));
-      loadDB(); DB.settings.lastSync = Date.now(); saveDB();
-      renderLogos(); fillSyncFields(); toast('Data terbaru dari Cloud berhasil dimuat!');
-    } else {
-      toast('Format respons server tidak valid', 'error');
-    }
+    const data = await res.json();
+    if (data && data.db && Array.isArray(data.db.products)) {
+      DB = Object.assign(DB, data.db);
+      DB.settings.lastSync = Date.now(); saveDB();
+      renderLogos(); toast('Data dari Cloud berhasil dipulihkan!');
+    } else toast('Format respons Cloud tidak valid', 'error');
   } catch (e) {
     toast('Gagal mengambil data dari Cloud', 'error');
+  } finally {
+    isSyncingNow = false;
+    updateNetSyncUI();
   }
 }
 
@@ -4693,25 +4559,26 @@ async function syncPullNow() {
    SETTINGS, QR PETA LOKASI & BACKUP
    ============================================================ */
 function fillSettingsFields() {
-  const s=DB.settings;
-  if ($('#set_storeName')) $('#set_storeName').value=s.storeName||'';
-  if ($('#set_phone')) $('#set_phone').value=s.phone||'';
-  if ($('#set_address')) $('#set_address').value=s.address||'';
-  if ($('#set_footer')) $('#set_footer').value=s.footer||'';
-  if ($('#set_receiptWidth')) $('#set_receiptWidth').value=String(s.receiptWidth||'80');
-  if ($('#set_mapUrl')) $('#set_mapUrl').value=s.mapUrl||buildGoogleMapsUrl(s.address, s.storeName);
-  if ($('#set_mapLabel')) $('#set_mapLabel').value=s.mapLabel||'Scan QR untuk Peta Lokasi Toko';
-  if ($('#set_showMapOnReceipt')) $('#set_showMapOnReceipt').checked = s.showMapOnReceipt !== false;
+  const st = DB.settings;
+  $('#set_storeName').value = st.storeName || '';
+  $('#set_address').value = st.address || '';
+  $('#set_phone').value = st.phone || '';
+  $('#set_footer').value = st.footer || '';
+  $('#set_receiptWidth').value = st.receiptWidth || '80';
+  $('#set_mapUrl').value = st.mapUrl || '';
+  $('#set_mapLabel').value = st.mapLabel || 'Scan QR untuk Peta Lokasi Toko';
+  $('#set_showMapOnReceipt').checked = st.showMapOnReceipt !== false;
   updateSettingsMapQRPreview();
 }
 
 function autoGenerateMapLinkFromAddress() {
-  const addr = ($('#set_address').value || '').trim();
-  const name = ($('#set_storeName').value || '').trim();
-  const link = buildGoogleMapsUrl(addr, name);
-  $('#set_mapUrl').value = link;
+  const addr = ($('#set_address').value || DB.settings.address || '').trim();
+  const store = ($('#set_storeName').value || DB.settings.storeName || '').trim();
+  if (!addr && !store) { toast('Isi nama toko atau alamat terlebih dahulu', 'warn'); return; }
+  const generated = buildGoogleMapsUrl(addr, store);
+  $('#set_mapUrl').value = generated;
   updateSettingsMapQRPreview();
-  toast('Tautan Google Maps dibuat otomatis dari alamat toko');
+  toast('Tautan Google Maps otomatis dibuat dari alamat toko');
 }
 
 function updateSettingsMapQRPreview() {
@@ -4719,96 +4586,91 @@ function updateSettingsMapQRPreview() {
   const cap = $('#settingsMapQrCaption');
   const badge = $('#qrStatusBadge');
   if (!box) return;
+  const rawUrl = ($('#set_mapUrl') ? $('#set_mapUrl').value : '').trim();
+  const fallbackUrl = buildGoogleMapsUrl($('#set_address')?.value || DB.settings.address, $('#set_storeName')?.value || DB.settings.storeName);
+  const url = rawUrl || fallbackUrl;
+  const labelText = ($('#set_mapLabel') ? $('#set_mapLabel').value : '').trim() || 'Scan QR untuk Peta Lokasi Toko';
+  const isEnabled = $('#set_showMapOnReceipt') ? $('#set_showMapOnReceipt').checked : true;
 
-  const url = ($('#set_mapUrl') ? $('#set_mapUrl').value.trim() : '') || getEffectiveStoreMapUrl();
-  const label = ($('#set_mapLabel') ? $('#set_mapLabel').value.trim() : '') || 'Scan QR untuk Peta Lokasi Toko';
-  const active = $('#set_showMapOnReceipt') ? $('#set_showMapOnReceipt').checked : true;
-
-  renderQRCodeInto(box, url, 130);
-  if (cap) {
-    const sp = cap.querySelector('span');
-    if (sp) sp.textContent = label;
-  }
+  renderQRCodeInto(box, url, 128);
+  if (cap) cap.querySelector('span').textContent = labelText;
   if (badge) {
-    badge.textContent = active ? 'Aktif di Struk' : 'Nonaktif di Struk';
-    badge.className = 'badge ' + (active ? 'green' : 'gray');
+    badge.className = 'badge ' + (isEnabled ? 'green' : 'gray');
+    badge.textContent = isEnabled ? 'Aktif di Struk' : 'Nonaktif di Struk';
   }
 }
 
 function downloadStoreMapQR() {
-  downloadQRCanvasFromBox($('#settingsMapQrBox'), 'QR-Peta-Lokasi-Toko.png');
+  downloadQRCanvasFromBox($('#settingsMapQrBox'), 'QR-Peta-Lokasi-' + (DB.settings.storeName || 'Toko').replace(/\s+/g, '-') + '.png');
 }
 
 function openStoreMapLink() {
-  const url = ($('#set_mapUrl') ? $('#set_mapUrl').value.trim() : '') || getEffectiveStoreMapUrl();
-  window.open(url, '_blank');
+  const rawUrl = ($('#set_mapUrl') ? $('#set_mapUrl').value : '').trim() || getEffectiveStoreMapUrl();
+  window.open(rawUrl, '_blank');
 }
 
 function saveStoreSettings() {
-  DB.settings.storeName=($('#set_storeName').value||'').trim()||'Kasir Pintar Pro';
-  DB.settings.phone=($('#set_phone').value||'').trim();
-  DB.settings.address=($('#set_address').value||'').trim();
-  DB.settings.footer=$('#set_footer').value||'';
-  DB.settings.receiptWidth=$('#set_receiptWidth').value;
-  DB.settings.mapUrl=($('#set_mapUrl').value||'').trim() || buildGoogleMapsUrl(DB.settings.address, DB.settings.storeName);
-  DB.settings.mapLabel=($('#set_mapLabel').value||'').trim() || 'Scan QR untuk Peta Lokasi Toko';
-  DB.settings.showMapOnReceipt=$('#set_showMapOnReceipt').checked;
+  DB.settings.storeName = ($('#set_storeName').value || '').trim() || 'Toko Kasir Pintar';
+  DB.settings.address = ($('#set_address').value || '').trim();
+  DB.settings.phone = ($('#set_phone').value || '').trim();
+  DB.settings.footer = $('#set_footer').value || '';
+  DB.settings.receiptWidth = $('#set_receiptWidth').value || '80';
+  DB.settings.mapUrl = ($('#set_mapUrl').value || '').trim() || buildGoogleMapsUrl(DB.settings.address, DB.settings.storeName);
+  DB.settings.mapLabel = ($('#set_mapLabel').value || '').trim() || 'Scan QR untuk Peta Lokasi Toko';
+  DB.settings.showMapOnReceipt = !!$('#set_showMapOnReceipt').checked;
 
-  const mainBr = DB.branches.find(b => b.id === DB.activeBranchId);
-  if (mainBr) mainBr.mapUrl = DB.settings.mapUrl;
+  const mainBr = DB.branches.find(b => b.id === 'br_main');
+  if (mainBr) {
+    mainBr.address = DB.settings.address;
+    mainBr.phone = DB.settings.phone;
+    mainBr.mapUrl = DB.settings.mapUrl;
+  }
 
-  saveDB(); renderLogos(); updateSettingsMapQRPreview(); toast('Pengaturan & QR Lokasi disimpan');
+  saveDB(); renderLogos(); updateSettingsMapQRPreview(); toast('Pengaturan & QR Peta Lokasi disimpan');
 }
 
-function backupDB() {
-  downloadBlob(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}),`backup_kasirpintar_${dateKey(new Date())}.json`);
-  toast('Backup berhasil diunduh');
-}
+function backupDB() { downloadBlob(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}), `backup-kasirpintar-${dateKey(new Date())}.json`); toast('File backup diunduh'); }
 function restoreDB() {
-  const f=$('#restoreFile').files&&$('#restoreFile').files[0]; if (!f) { toast('Pilih file .json terlebih dahulu','warn'); return; }
-  const r=new FileReader();
-  r.onload=e=>{
+  const f = $('#restoreFile').files && $('#restoreFile').files[0];
+  if (!f) { toast('Pilih file backup .JSON dulu','warn'); return; }
+  const r = new FileReader();
+  r.onload = ev => {
     try {
-      const p=JSON.parse(e.target.result);
-      if (!p||!Array.isArray(p.products)) throw new Error('Invalid');
-      localStorage.setItem(DB_KEY,JSON.stringify(p)); loadDB(); renderLogos(); fillSettingsFields(); renderLogoPreview();
-      toast('Database dipulihkan!'); switchView('dashboard');
-    } catch(err){ toast('File backup tidak valid','error'); }
+      const p = JSON.parse(ev.target.result);
+      if (!p || !Array.isArray(p.products)) throw new Error('Invalid');
+      localStorage.setItem(DB_KEY, JSON.stringify(p)); loadDB(); renderLogos(); renderLogoPreview();
+      toast('Database berhasil dipulihkan'); switchView('dashboard');
+    } catch (e) { toast('File backup tidak valid','error'); }
   };
   r.readAsText(f);
 }
 function resetAllData() {
-  localStorage.removeItem(DB_KEY); localStorage.removeItem('kasirpintar_db_v1'); loadDB();
-  renderLogos(); fillSettingsFields(); renderLogoPreview(); toast('Data direset ke default','warn'); switchView('dashboard');
+  localStorage.removeItem(DB_KEY); loadDB(); pos.cart=[]; renderLogos(); renderLogoPreview(); updateLicenseUI(); toast('Data direset ke pengaturan awal','warn'); switchView('dashboard');
 }
 
-/* ============================================================
-   KEYBOARD SHORTCUT & INIT
-   ============================================================ */
-document.addEventListener('keydown', e => {
-  if (!$('#loginScreen').classList.contains('hidden')) {
-    if ($('#loginPin').classList.contains('hidden')) return;
-    if (e.key>='0'&&e.key<='9') pinKey(e.key);
-    else if (e.key==='Backspace'||e.key==='Delete') pinKey('C');
-    else if (e.key==='Enter') pinKey('OK');
-    else if (e.key==='Escape') backToRoles();
-    return;
-  }
-  if (e.key==='F2') { e.preventDefault(); switchView('pos'); const s=$('#posSearch'); if(s)s.focus(); }
-  if (e.key==='F4') { e.preventDefault(); switchView('pos'); openPayModal(); }
-  if (e.key==='Escape') {
-    if (!$('#scannerModal').classList.contains('hidden')) closeBarcodeScanner();
-    ['productModal','importExcelModal','categoryManagerModal','customerModal','kasbonPayModal','voucherModal','voucherApplyModal','itemDiscModal','userModal','branchModal','branchQrModal','deleteBranchModal','supplierModal','discModal','taxModal','payModal','savePendingModal','pendingModal','detailModal','purchaseDetailModal','receiptModal','upgradeModal'].forEach(closeModal);
-  }
+/* INIT */
+document.addEventListener('DOMContentLoaded', () => {
+  loadDB(); getTrialMeta(); buildKeypad(); renderLoginUsers(); renderLogos();
+  updateNetSyncUI();
+  updateLicenseUI();
+  document.addEventListener('click', e => {
+    const w = $('.pos-search');
+    if (w && !w.contains(e.target)) renderPosSuggest(true);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'F2' && session) { e.preventDefault(); switchView('pos'); const s = $('#posSearch'); if (s) s.focus(); }
+    if (e.key === 'Escape') $$('.modal-overlay:not(.hidden)').forEach(m => {
+      if (m.id === 'scannerModal') closeBarcodeScanner();
+      else if (m.id === 'licenseModal' && getLicenseState().expired) return;
+      else m.classList.add('hidden');
+    });
+    if (!$('#loginScreen').classList.contains('hidden') && !$('#loginPin').classList.contains('hidden')) {
+      if (/^[0-9]$/.test(e.key)) pinKey(e.key);
+      else if (e.key === 'Backspace') pinKey('C');
+      else if (e.key === 'Enter') pinKey('OK');
+    }
+  });
 });
-document.addEventListener('click', e => {
-  if (!e.target.closest('.pos-search')) renderPosSuggest(true);
-});
-window.addEventListener('resize', () => {
-  const d=$('#view-dashboard'); if (d&&d.classList.contains('active')) drawSalesChart();
-});
-
-loadDB(); buildKeypad(); renderLoginUsers(); renderLogos();
 </script>
 </body>
 </html>
