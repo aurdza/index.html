@@ -1464,7 +1464,7 @@ table.tbl tbody tr:hover{background:#F8FAFC}
 
           <div class="card">
             <div class="card-head"><h3>Profil Toko &amp; Notifikasi WhatsApp</h3><span class="hint">Tampil pada struk &amp; target notif WA</span></div>
-            <div class="grid2"><label class="fld"><span>Nama Toko Utama</span><input class="input" id="set_storeName"></label><label class="fld"><span>No. WhatsApp Owner (628xxx)</span><input class="input" id="set_phone" placeholder="6281234567890"></label></div>
+            <div class="grid2"><label class="fld"><span>Nama Toko Utama</span><input class="input" id="set_storeName"></label><label class="fld"><span>No. WhatsApp Owner (628xxx)</span><input class="input" id="set_phone" placeholder="628170707957"></label></div>
             <label class="fld"><span>Alamat</span><input class="input" id="set_address"></label>
             <label class="fld"><span>Catatan Kaki Struk</span><textarea class="input" id="set_footer" rows="2"></textarea></label>
             <label class="fld" style="max-width:260px"><span>Lebar Kertas Struk</span><select class="input" id="set_receiptWidth"><option value="58">58 mm (Thermal Mini)</option><option value="80">80 mm (Thermal Standar)</option></select></label>
@@ -1763,8 +1763,8 @@ table.tbl tbody tr:hover{background:#F8FAFC}
 const LIC_HW_KEY      = 'kpp_hw_fingerprint_id';
 const LIC_BOUND_KEY   = 'kpp_bound_device_license_v1';
 const LIC_TRIAL_KEY   = 'kpp_trial_meta_v1';
-const LIC_SECRET_SALT = 'KPP-SINGLE-DEVICE-LOCK-2026-SECURE';
-const ADMIN_WA_NUMBER = '6281234567890'; // Ganti dengan nomor WhatsApp Anda sebagai penjual/admin
+const LIC_SECRET_SALT = 'KASIR-SINGLE-DEVICE-SECURE';
+const ADMIN_WA_NUMBER = '628170707957';
 
 const TRIAL_MAX_DAYS  = 7;   // Batas masa percobaan (7 hari)
 const TRIAL_MAX_TRX   = 30;  // Batas transaksi percobaan (30 transaksi)
@@ -2074,7 +2074,7 @@ const DB_KEY = 'kasirpintar_pro_db_v2';
 const DEFAULT_SETTINGS = {
   storeName: 'Toko Kasir Pintar',
   address: 'Jl. Merdeka Raya No. 123, Jakarta Pusat',
-  phone: '6281234567890',
+  phone: '628170707957',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Jl.+Merdeka+Raya+No.+123+Jakarta+Pusat',
   mapLabel: 'Scan QR untuk Peta Lokasi Toko',
   showMapOnReceipt: true,
@@ -2091,7 +2091,7 @@ function defaultUsers() {
 }
 function defaultBranches() {
   return [
-    { id: 'br_main', name: 'Cabang Pusat', address: 'Jl. Merdeka Raya No. 123, Jakarta Pusat', phone: '0812-3456-7890', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Jl.+Merdeka+Raya+No.+123+Jakarta+Pusat' }
+    { id: 'br_main', name: 'Cabang Pusat', address: 'Jl. Merdeka Raya No. 123, Jakarta Pusat', phone: '0817-0707-957', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Jl.+Merdeka+Raya+No.+123+Jakarta+Pusat' }
   ];
 }
 function defaultCustomers() {
